@@ -9,6 +9,6 @@
 
 - [x] Parish logo on the cover and header, cream-backed icons, confirmed parish name and address
 - [x] Developer review pass: CI test command, GitHub Pages simulation at both base paths, scaling spot-checks
-- [x] Book-opening intro on the home page and page-style hero with ribbon (checked at 360/375/390/430px and desktop, both base paths)
+- [x] Book-opening intro reworked to the owner's rules: 4 seconds, centred spread, 50-page riffle, plain hero, plays on every visit to home (checked at 360/375/390/430px, 844x390 and 1280px, both base paths)
 
 Content still needed from the parish (not a software task): Lilli's welcome words, the real recipes, and a larger or vector copy of the logo if one exists.

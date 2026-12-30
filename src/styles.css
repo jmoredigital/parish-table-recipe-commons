@@ -90,6 +90,7 @@
   --line: oklch(0.76 0.027 73);
   --success: oklch(0.53 0.09 140);
   --paper: oklch(0.988 0.009 78);
+  --cover-ink: oklch(1 0 0);
 }
 
 @layer base {

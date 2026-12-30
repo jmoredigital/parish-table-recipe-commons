@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
         ...(site.logo ? [{ rel: "preload", as: "image", href: asset(site.logo) }] : []),
       ],
       scripts: [
-        // Decides, before anything is painted, whether the opening book plays (once per browser session).
+        // Shows the opening book before anything is painted, on every load of home (not under reduced motion).
         { children: INTRO_HEAD_SCRIPT },
         // Only what the parish has confirmed: its name and street address.
         {

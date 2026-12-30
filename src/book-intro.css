@@ -1,43 +1,18 @@
 /*
- * The home page's book: the hero "page" panel with its ribbon, and the opening
- * animation (a cookbook that opens, riffles and hands its last page to the hero).
- * The opening only exists while <html> carries .intro-on, which a tiny script in the
- * home page's head adds once per browser session when motion is allowed.
- * Animated properties are transform and opacity only.
+ * The home page's book: the hero "page" panel with its ribbon, and the opening animation
+ * (a cookbook that opens, riffles about fifty pages and hands its last page to the hero).
+ * The opening only exists while <html> carries .intro-on: a tiny script in the home page's head
+ * adds it before the first paint, and the intro itself adds it when home is reached inside the app.
+ * Animated properties are transform and opacity only; the timeline lives in src/lib/book-intro.ts.
  */
 
-/* ---------- The hero page (always there) ---------- */
+/* ---------- The hero page (always there): plain cream paper, no ruled lines ---------- */
 .hero-page {
   position: relative;
   border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
   border-radius: 1.25rem;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 calc(2rem - 1px),
-      color-mix(in oklab, var(--line) 24%, transparent) calc(2rem - 1px) 2rem
-    ),
-    var(--paper);
+  background: var(--paper);
   box-shadow: 0 22px 44px -32px color-mix(in oklab, var(--foreground) 50%, transparent);
-}
-/* A soft curl at the bottom corner, like a page about to turn. */
-.hero-page::after {
-  content: "";
-  position: absolute;
-  right: -1px;
-  bottom: -1px;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-top-left-radius: 0.5rem;
-  background: linear-gradient(
-    135deg,
-    color-mix(in oklab, var(--line) 40%, var(--paper)) 0%,
-    var(--paper) 30%,
-    color-mix(in oklab, var(--line) 75%, var(--paper)) 49%,
-    var(--background) 50%
-  );
-  box-shadow: -4px -4px 9px -5px color-mix(in oklab, var(--foreground) 35%, transparent);
-  pointer-events: none;
 }
 .hero-ribbon {
   position: absolute;
@@ -87,9 +62,10 @@
 .book-intro {
   display: none;
 }
-html.intro-on {
+/* Scrolling is held on <html> while the book plays; it is released when the page starts its zoom
+   so the hero is measured in its final layout (scrollbar included). */
+html.intro-on:not(.intro-zoom) {
   overflow-y: hidden;
-  scrollbar-gutter: stable;
 }
 /* While the book plays, the real hero waits unseen and the rest of the page holds its entrance. */
 html.intro-on:not(.intro-out) [data-hero-page] {
@@ -105,10 +81,9 @@ html.intro-on [data-hero-head] .rise-in {
 }
 
 html.intro-on .book-intro {
-  /* One page, at the size the closed book is shown. Opened, the book shrinks to --open so the spread fits a phone. */
-  --pw: min(56vw, 25.5rem, 56vh);
+  /* One page. The open spread (two pages, the cover boards and the ribbon) is as large as fits the screen. */
+  --pw: min(calc((100vw - 1.5rem) / 2.06), calc((100vh - 1.5rem) / 1.65));
   --ph: calc(var(--pw) * 1.4);
-  --open: 0.82;
   display: block;
   position: fixed;
   inset: 0;
@@ -116,23 +91,24 @@ html.intro-on .book-intro {
   overflow: hidden;
   cursor: pointer;
   user-select: none;
+  touch-action: none;
   -webkit-tap-highlight-color: transparent;
 }
 @supports (height: 1svh) {
   html.intro-on .book-intro {
-    --pw: min(56vw, 25.5rem, 56svh);
+    --pw: min(calc((100vw - 1.5rem) / 2.06), calc((100svh - 1.5rem) / 1.65));
   }
 }
 html.intro-out .book-intro {
   opacity: 0;
-  transition: opacity 260ms ease-out;
+  transition: opacity 300ms ease-out;
 }
 
 .bi-backdrop {
   position: absolute;
   inset: 0;
   background: var(--background);
-  transition: opacity 460ms ease-out;
+  transition: opacity 420ms ease-out 120ms;
 }
 .bi-stage {
   position: absolute;
@@ -141,20 +117,16 @@ html.intro-out .book-intro {
   place-items: center;
 }
 .bi-settle {
-  animation: bi-settle 150ms ease-out both;
+  animation: bi-settle 200ms ease-out both;
 }
+/* The open spread. It never moves: the spine is the exact centre of the screen and the closed book is its right half. */
 .bi-book {
   position: relative;
   width: calc(var(--pw) * 2);
   height: var(--ph);
-  /* Closed, the book is its right half: shift it to the middle. */
-  transform: translateX(-25%) scale(1);
-}
-.bi-play .bi-book {
-  animation: bi-shift 700ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--lead, 0ms) both;
 }
 
-/* What lies under the pages: shadow, ribbon, back board, the edge of the page block. */
+/* What lies under the pages: shadow, ribbon, back board, the page block and its edge. */
 .bi-under,
 .bi-3d {
   position: absolute;
@@ -162,12 +134,12 @@ html.intro-out .book-intro {
 }
 .bi-drop {
   transition:
-    opacity 400ms ease-in,
-    transform 460ms ease-in;
+    opacity 380ms ease-in,
+    transform 440ms ease-in;
 }
 .bi-zooming .bi-drop {
   opacity: 0;
-  transform: translateY(9%) scale(0.94);
+  transform: translateY(6%) scale(0.95);
 }
 .bi-zooming .bi-backdrop,
 .bi-zooming .bi-skip {
@@ -176,31 +148,28 @@ html.intro-out .book-intro {
 .bi-shadow {
   position: absolute;
   left: 48%;
-  right: -5%;
-  bottom: -9%;
-  height: 15%;
+  right: -4%;
+  bottom: -6%;
+  height: 12%;
   background: radial-gradient(
     closest-side,
-    color-mix(in oklab, var(--foreground) 38%, transparent),
+    color-mix(in oklab, var(--foreground) 36%, transparent),
     transparent
   );
-  animation: bi-shadow-in 150ms ease-out both;
+  animation: bi-shadow-in 200ms ease-out both;
 }
 .bi-shadow-left {
-  left: -5%;
+  left: -4%;
   right: 48%;
   animation: none;
   opacity: 0;
 }
-.bi-play .bi-shadow-left {
-  animation: bi-fade-in 420ms ease-out calc(var(--lead, 0ms) + 380ms) both;
-}
 .bi-ribbon {
   position: absolute;
   left: calc(50% + var(--pw) * 0.66);
-  top: 92%;
+  top: 94%;
   width: calc(var(--pw) * 0.075);
-  height: calc(var(--ph) * 0.2);
+  height: calc(var(--ph) * 0.125);
   background: linear-gradient(
     to right,
     var(--primary-pressed),
@@ -208,7 +177,7 @@ html.intro-out .book-intro {
     var(--primary) 72%,
     var(--primary-pressed)
   );
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
 }
 .bi-board,
 .bi-cover {
@@ -229,12 +198,23 @@ html.intro-out .book-intro {
   width: var(--pw);
   height: var(--ph);
   background: var(--paper);
-  box-shadow:
-    1px 0 0 var(--line),
-    2px 1px 0 var(--paper),
-    3px 1px 0 var(--line),
-    4px 2px 0 var(--paper),
-    5px 2px 0 var(--line);
+}
+/* The thickness of the page block: it thins on the right and builds on the left as pages turn. */
+.bi-edge {
+  position: absolute;
+  top: 0.5%;
+  bottom: 0.5%;
+  width: calc(var(--pw) * 0.024);
+  background: repeating-linear-gradient(to right, var(--paper) 0 1px, var(--line) 1px 2px);
+}
+.bi-edge-r {
+  left: calc(50% + var(--pw));
+  transform-origin: 0 50%;
+}
+.bi-edge-l {
+  right: calc(50% + var(--pw));
+  transform-origin: 100% 50%;
+  transform: translateZ(-11px) scaleX(0);
 }
 
 /* The last page: it becomes the hero. Sized and placed by script to match the real one. */
@@ -246,15 +226,37 @@ html.intro-out .book-intro {
   height: var(--ph);
 }
 .bi-paper,
+.bi-lift,
 .bi-content {
   position: absolute;
   left: 0;
   top: 0;
   transform-origin: 0 0;
 }
-.bi-paper {
+.bi-paper,
+.bi-lift {
   width: 100%;
   height: 100%;
+}
+/* The shadow the page casts once it has lifted off the book. */
+.bi-lift {
+  border-radius: 1.25rem;
+  box-shadow: 0 2.5rem 4rem -1rem color-mix(in oklab, var(--foreground) 55%, transparent);
+  opacity: 0;
+}
+/* Faint ruled lines, only while the page is in the book: they fade as it zooms. */
+.bi-rules {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(to right, oklch(0 0 0 / 0.1), transparent 12%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--rule, 2rem) - var(--rule-w, 1px)),
+      color-mix(in oklab, var(--line) 34%, transparent) calc(var(--rule, 2rem) - var(--rule-w, 1px))
+        var(--rule, 2rem)
+    );
 }
 .bi-content {
   text-align: center;
@@ -263,35 +265,45 @@ html.intro-out .book-intro {
 .bi-content[data-ready] {
   visibility: visible;
 }
+/* A small flourish in the generous top margin, like the opening page of a section. */
+.bi-flourish {
+  position: absolute;
+  left: 50%;
+  color: var(--primary);
+  opacity: 0.55;
+}
+.bi-flourish svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-50%);
+}
 html.intro-on .bi-cover,
-html.intro-on .bi-flip {
+html.intro-on .bi-leaf {
   will-change: transform;
 }
 
-/* The cover and the turning pages share one 3D space, hinged on the spine. */
+/* The cover and the turning leaves share one 3D space, hinged on the spine. */
 .bi-3d {
-  perspective: calc(var(--pw) * 6);
+  perspective: calc(var(--pw) * 12);
   transform-style: preserve-3d;
 }
 .bi-cover,
-.bi-flip {
+.bi-leaf {
   transform-origin: 0 50%;
   transform-style: preserve-3d;
-  transform: rotateY(0deg) translateZ(var(--z, 0px));
 }
-.bi-flip {
+.bi-cover {
+  transform: rotateY(0deg) translateZ(12px);
+}
+/* A small pool of leaves, reused for all fifty flips; each is only shown while it has a flip to make. */
+.bi-leaf {
   position: absolute;
   left: 50%;
   top: 0;
   width: var(--pw);
   height: var(--ph);
-}
-.bi-play .bi-cover {
-  animation: bi-turn 700ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--lead, 0ms) both;
-}
-.bi-play .bi-flip {
-  animation: bi-turn var(--dur) cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--lead, 0ms) + var(--at))
-    both;
+  opacity: 0;
 }
 .bi-face {
   position: absolute;
@@ -311,7 +323,7 @@ html.intro-on .bi-flip {
   gap: calc(var(--pw) * 0.06);
   padding: calc(var(--pw) * 0.1);
   border-radius: 0.2rem 0.45rem 0.45rem 0.2rem;
-  color: var(--primary-foreground);
+  color: var(--cover-ink);
   background:
     linear-gradient(
       to right,
@@ -322,41 +334,36 @@ html.intro-on .bi-flip {
     ),
     repeating-linear-gradient(0deg, oklch(1 0 0 / 0.045) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, oklch(0 0 0 / 0.07) 0 1px, transparent 1px 3px),
-    radial-gradient(120% 90% at 30% 15%, oklch(1 0 0 / 0.1), transparent 60%), var(--primary);
+    radial-gradient(120% 90% at 30% 15%, oklch(1 0 0 / 0.08), transparent 60%), var(--primary);
   box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.18);
 }
 .bi-cover-frame {
   position: absolute;
   inset: calc(var(--pw) * 0.055);
   left: calc(var(--pw) * 0.12);
-  border: 1px solid color-mix(in oklab, var(--primary-foreground) 42%, transparent);
+  border: 1px solid color-mix(in oklab, var(--cover-ink) 45%, transparent);
   border-radius: 0.2rem;
 }
+/* The real logo, drawn in white through a mask (no second image file). */
 .bi-cover-logo {
-  width: calc(var(--pw) * 0.4);
+  width: calc(var(--pw) * 0.42);
   aspect-ratio: 248 / 376;
   margin-left: calc(var(--pw) * 0.06);
-  background: linear-gradient(
-    160deg,
-    var(--primary-foreground),
-    color-mix(in oklab, var(--primary-foreground) 82%, var(--line))
-  );
+  background: var(--cover-ink);
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
-  filter: drop-shadow(0 1px 0 oklch(0 0 0 / 0.4)) drop-shadow(0 -1px 0 oklch(1 0 0 / 0.12));
+  filter: drop-shadow(0 1px 0 oklch(0 0 0 / 0.35));
 }
 .bi-cover-title {
   margin-left: calc(var(--pw) * 0.06);
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: calc(var(--pw) * 0.088);
+  font-size: calc(var(--pw) * 0.09);
   line-height: 1.15;
   text-align: center;
   text-wrap: balance;
-  text-shadow:
-    0 1px 0 oklch(0 0 0 / 0.4),
-    0 -1px 0 oklch(1 0 0 / 0.1);
+  text-shadow: 0 1px 0 oklch(0 0 0 / 0.35);
 }
 .bi-cover-inside {
   border-radius: 0.45rem 0.2rem 0.2rem 0.45rem;
@@ -381,7 +388,7 @@ html.intro-on .bi-flip {
     var(--surface-soft);
 }
 
-/* Riffle pages: ruled cream paper with scribbles, no readable words. */
+/* Riffle pages: cream paper with faint shapes, no readable words. */
 .bi-sheet {
   color: var(--line);
   background:
@@ -412,15 +419,6 @@ html.intro-on .bi-flip {
   width: 100%;
   height: 100%;
 }
-.bi-shade {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  background: linear-gradient(to right, oklch(0 0 0 / 0.22), oklch(0 0 0 / 0.04));
-}
-.bi-play .bi-shade {
-  animation: bi-shade var(--dur) ease-in-out calc(var(--lead, 0ms) + var(--at)) both;
-}
 .bi-gutter {
   position: absolute;
   left: 44%;
@@ -429,9 +427,6 @@ html.intro-on .bi-flip {
   bottom: 0;
   background: linear-gradient(to right, transparent, oklch(0 0 0 / 0.16) 50%, transparent);
   opacity: 0;
-}
-.bi-play .bi-gutter {
-  animation: bi-fade-in 300ms ease-out calc(var(--lead, 0ms) + 700ms) both;
 }
 
 .bi-skip {
@@ -468,38 +463,5 @@ html.intro-on .bi-flip {
   to {
     opacity: 1;
     transform: scale(1);
-  }
-}
-@keyframes bi-shift {
-  from {
-    transform: translateX(-25%) scale(1);
-  }
-  to {
-    transform: translateX(0) scale(var(--open));
-  }
-}
-@keyframes bi-turn {
-  from {
-    transform: rotateY(0deg) translateZ(var(--z, 0px));
-  }
-  to {
-    transform: rotateY(-180deg) translateZ(var(--z, 0px));
-  }
-}
-@keyframes bi-shade {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes bi-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
