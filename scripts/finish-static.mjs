@@ -29,7 +29,7 @@ pages.sort((a, b) => a.path.localeCompare(b.path));
 
 // The base path is read back from the built home page (its favicon link), so it is never typed twice.
 const home = pages.find((p) => p.path === "")?.html ?? "";
-const icon = home.match(/<link[^>]+href="([^"]*)favicon\.(?:svg|png)"/);
+const icon = home.match(/<link[^>]+href="([^"]*)favicon\.(?:svg|png)(?:\?[^"]*)?"/);
 if (!icon) fail("Could not find the favicon link in the built home page.");
 const base = icon[1] || "/";
 

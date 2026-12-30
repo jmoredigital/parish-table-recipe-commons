@@ -38,3 +38,5 @@ use the editor.
 - **Recipe data is the single source.** `src/data/recipes.ts` and `src/data/categories.ts` use relative imports only (they are loaded by the Vite config); `src/lib/validate-recipes.ts` must fail the build on bad data.
 - **Typography.** No uppercase, `tracking-*` or `letter-spacing` label styling anywhere; fonts are Figtree and Fraunces via `@fontsource`. Why: More Digital standard.
 - **Motion.** CSS transform/opacity only, IntersectionObserver for reveals, no animation libraries, and reduced motion must be respected.
+
+- **Public files carry a version query.** `asset()` in `src/lib/base.ts` appends `?v=<ASSET_VERSION>`; bump `ASSET_VERSION` whenever a file in `public` changes. Why: browsers and the preview proxy keep the old copy of a same-named file (the logo recolour looked unchanged until the address changed).
