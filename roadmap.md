@@ -11,4 +11,6 @@
 - [x] Developer review pass: CI test command, GitHub Pages simulation at both base paths, scaling spot-checks
 - [x] Book-opening intro reworked to the owner's rules: 4 seconds, centred spread, 50-page riffle, plain hero, plays on every visit to home (checked at 360/375/390/430px, 844x390 and 1280px, both base paths)
 
-Content still needed from the parish (not a software task): Lilli's welcome words, the real recipes, and a larger or vector copy of the logo if one exists.
+- [x] Real recipes in (30), samples removed, photos wired, source credits, Community link, /contributor/<slug>/ alias, search by recipe or contributor, README sample note replaced
+
+Content still needed from the parish (not a software task): Lilli's welcome words, confirmation of Leonor's printed name (Lee or Ceppen), and a larger or vector copy of the logo if one exists.

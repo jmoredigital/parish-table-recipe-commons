@@ -29,8 +29,14 @@ analytics or tracking, and the fonts are bundled with the site. It is hosted fre
 4. For a photo, put the picture in `public/photos/` and write `photo: "photos/your-file.jpg"`. Without one, the recipe shows the cookbook mark.
 5. Commit and push to `main`. The site rebuilds and publishes itself in a couple of minutes.
 
-The four recipes that ship with the site are marked `sample: true` and show a "Sample recipe — will be replaced"
-label. Delete them once real recipes are in; the labels disappear by themselves.
+Servings and times are optional: leave them out when the contributor did not give them and the page simply
+does not show them. `servings` may be a range (`[4, 6]`). To credit where a recipe came from, add
+`source: { name: "Pinch of Yum", url: "https://..." }` (the `url` is optional); it shows as "Recipe from Pinch of Yum".
+Keep photos under 500 KB (about 1600px wide). A file in `public/photos/` that no recipe uses is left out of the built site.
+After adding or replacing a file in `public`, raise `ASSET_VERSION` in `src/lib/base.ts` by one.
+
+Each contributor has a page at `/contributors/<name>/` (also reachable at `/contributor/<name>/`), listed under
+"Community" in the header.
 
 **The build checks the data.** If an id is used twice, a category or unit is misspelled, or a step is empty,
 the build stops with a message naming the recipe to fix, and the live site stays as it was.
