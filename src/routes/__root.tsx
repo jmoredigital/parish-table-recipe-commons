@@ -107,7 +107,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The home page's head script may add a class here before the app wakes up (the opening book), which is intended.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

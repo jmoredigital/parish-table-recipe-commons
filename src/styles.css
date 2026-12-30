@@ -13,6 +13,7 @@
 @import "@fontsource/fraunces/latin-500.css";
 @import "@fontsource/fraunces/latin-600.css";
 @import "@fontsource/fraunces/latin-700.css";
+@import "./book-intro.css";
 
 /*
  * Design system — Whisk’s warm paper palette and type, with Holy Trinity’s maroon accents. Light theme only.
@@ -56,6 +57,7 @@
   --color-surface-soft: var(--surface-soft);
   --color-line: var(--line);
   --color-success: var(--success);
+  --color-paper: var(--paper);
 }
 
 :root {
@@ -87,6 +89,7 @@
   --surface-soft: oklch(0.958 0.017 78);
   --line: oklch(0.76 0.027 73);
   --success: oklch(0.53 0.09 140);
+  --paper: oklch(0.988 0.009 78);
 }
 
 @layer base {

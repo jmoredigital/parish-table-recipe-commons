@@ -1,0 +1,505 @@
+/*
+ * The home page's book: the hero "page" panel with its ribbon, and the opening
+ * animation (a cookbook that opens, riffles and hands its last page to the hero).
+ * The opening only exists while <html> carries .intro-on, which a tiny script in the
+ * home page's head adds once per browser session when motion is allowed.
+ * Animated properties are transform and opacity only.
+ */
+
+/* ---------- The hero page (always there) ---------- */
+.hero-page {
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  border-radius: 1.25rem;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2rem - 1px),
+      color-mix(in oklab, var(--line) 24%, transparent) calc(2rem - 1px) 2rem
+    ),
+    var(--paper);
+  box-shadow: 0 22px 44px -32px color-mix(in oklab, var(--foreground) 50%, transparent);
+}
+/* A soft curl at the bottom corner, like a page about to turn. */
+.hero-page::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-top-left-radius: 0.5rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--line) 40%, var(--paper)) 0%,
+    var(--paper) 30%,
+    color-mix(in oklab, var(--line) 75%, var(--paper)) 49%,
+    var(--background) 50%
+  );
+  box-shadow: -4px -4px 9px -5px color-mix(in oklab, var(--foreground) 35%, transparent);
+  pointer-events: none;
+}
+.hero-ribbon {
+  position: absolute;
+  top: -0.5rem;
+  right: 1.25rem;
+  width: 1.125rem;
+  height: 4.25rem;
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    to right,
+    var(--primary-pressed),
+    var(--primary-hover) 42%,
+    var(--primary) 72%,
+    var(--primary-pressed)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.55rem), 0 100%);
+  animation: ribbon-sway 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .hero-ribbon {
+    right: 2.5rem;
+    width: 1.5rem;
+    height: 6rem;
+  }
+}
+@keyframes ribbon-sway {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(1deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ribbon {
+    animation: none;
+  }
+}
+@media print {
+  .hero-ribbon {
+    display: none;
+  }
+}
+
+/* ---------- The opening ---------- */
+.book-intro {
+  display: none;
+}
+html.intro-on {
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+}
+/* While the book plays, the real hero waits unseen and the rest of the page holds its entrance. */
+html.intro-on:not(.intro-out) [data-hero-page] {
+  opacity: 0;
+}
+html.intro-on:not(.intro-out) .rise-in,
+html.intro-on:not(.intro-out) .deal-in {
+  animation-play-state: paused;
+}
+/* The logo, name and title arrive with the zoom, so they do not rise in a second time. */
+html.intro-on [data-hero-head] .rise-in {
+  animation: none;
+}
+
+html.intro-on .book-intro {
+  /* One page, at the size the closed book is shown. Opened, the book shrinks to --open so the spread fits a phone. */
+  --pw: min(56vw, 25.5rem, 56vh);
+  --ph: calc(var(--pw) * 1.4);
+  --open: 0.82;
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+@supports (height: 1svh) {
+  html.intro-on .book-intro {
+    --pw: min(56vw, 25.5rem, 56svh);
+  }
+}
+html.intro-out .book-intro {
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+}
+
+.bi-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  transition: opacity 460ms ease-out;
+}
+.bi-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.bi-settle {
+  animation: bi-settle 150ms ease-out both;
+}
+.bi-book {
+  position: relative;
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  /* Closed, the book is its right half: shift it to the middle. */
+  transform: translateX(-25%) scale(1);
+}
+.bi-play .bi-book {
+  animation: bi-shift 700ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--lead, 0ms) both;
+}
+
+/* What lies under the pages: shadow, ribbon, back board, the edge of the page block. */
+.bi-under,
+.bi-3d {
+  position: absolute;
+  inset: 0;
+}
+.bi-drop {
+  transition:
+    opacity 400ms ease-in,
+    transform 460ms ease-in;
+}
+.bi-zooming .bi-drop {
+  opacity: 0;
+  transform: translateY(9%) scale(0.94);
+}
+.bi-zooming .bi-backdrop,
+.bi-zooming .bi-skip {
+  opacity: 0;
+}
+.bi-shadow {
+  position: absolute;
+  left: 48%;
+  right: -5%;
+  bottom: -9%;
+  height: 15%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--foreground) 38%, transparent),
+    transparent
+  );
+  animation: bi-shadow-in 150ms ease-out both;
+}
+.bi-shadow-left {
+  left: -5%;
+  right: 48%;
+  animation: none;
+  opacity: 0;
+}
+.bi-play .bi-shadow-left {
+  animation: bi-fade-in 420ms ease-out calc(var(--lead, 0ms) + 380ms) both;
+}
+.bi-ribbon {
+  position: absolute;
+  left: calc(50% + var(--pw) * 0.66);
+  top: 92%;
+  width: calc(var(--pw) * 0.075);
+  height: calc(var(--ph) * 0.2);
+  background: linear-gradient(
+    to right,
+    var(--primary-pressed),
+    var(--primary-hover) 42%,
+    var(--primary) 72%,
+    var(--primary-pressed)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
+}
+.bi-board,
+.bi-cover {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--ph) * -0.018);
+  bottom: calc(var(--ph) * -0.018);
+  width: calc(var(--pw) * 1.03);
+}
+.bi-board {
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--primary-pressed);
+}
+.bi-block {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+  background: var(--paper);
+  box-shadow:
+    1px 0 0 var(--line),
+    2px 1px 0 var(--paper),
+    3px 1px 0 var(--line),
+    4px 2px 0 var(--paper),
+    5px 2px 0 var(--line);
+}
+
+/* The last page: it becomes the hero. Sized and placed by script to match the real one. */
+.bi-page {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+}
+.bi-paper,
+.bi-content {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.bi-paper {
+  width: 100%;
+  height: 100%;
+}
+.bi-content {
+  text-align: center;
+  visibility: hidden;
+}
+.bi-content[data-ready] {
+  visibility: visible;
+}
+html.intro-on .bi-cover,
+html.intro-on .bi-flip {
+  will-change: transform;
+}
+
+/* The cover and the turning pages share one 3D space, hinged on the spine. */
+.bi-3d {
+  perspective: calc(var(--pw) * 6);
+  transform-style: preserve-3d;
+}
+.bi-cover,
+.bi-flip {
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg) translateZ(var(--z, 0px));
+}
+.bi-flip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: var(--pw);
+  height: var(--ph);
+}
+.bi-play .bi-cover {
+  animation: bi-turn 700ms cubic-bezier(0.45, 0.05, 0.25, 1) var(--lead, 0ms) both;
+}
+.bi-play .bi-flip {
+  animation: bi-turn var(--dur) cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--lead, 0ms) + var(--at))
+    both;
+}
+.bi-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.bi-back {
+  transform: rotateY(180deg);
+}
+
+.bi-cover-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--pw) * 0.06);
+  padding: calc(var(--pw) * 0.1);
+  border-radius: 0.2rem 0.45rem 0.45rem 0.2rem;
+  color: var(--primary-foreground);
+  background:
+    linear-gradient(
+      to right,
+      oklch(0 0 0 / 0.34) 0,
+      oklch(0 0 0 / 0.12) 5.5%,
+      oklch(1 0 0 / 0.07) 7%,
+      transparent 9%
+    ),
+    repeating-linear-gradient(0deg, oklch(1 0 0 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, oklch(0 0 0 / 0.07) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 30% 15%, oklch(1 0 0 / 0.1), transparent 60%), var(--primary);
+  box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.18);
+}
+.bi-cover-frame {
+  position: absolute;
+  inset: calc(var(--pw) * 0.055);
+  left: calc(var(--pw) * 0.12);
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 42%, transparent);
+  border-radius: 0.2rem;
+}
+.bi-cover-logo {
+  width: calc(var(--pw) * 0.4);
+  aspect-ratio: 248 / 376;
+  margin-left: calc(var(--pw) * 0.06);
+  background: linear-gradient(
+    160deg,
+    var(--primary-foreground),
+    color-mix(in oklab, var(--primary-foreground) 82%, var(--line))
+  );
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  filter: drop-shadow(0 1px 0 oklch(0 0 0 / 0.4)) drop-shadow(0 -1px 0 oklch(1 0 0 / 0.12));
+}
+.bi-cover-title {
+  margin-left: calc(var(--pw) * 0.06);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: calc(var(--pw) * 0.088);
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow:
+    0 1px 0 oklch(0 0 0 / 0.4),
+    0 -1px 0 oklch(1 0 0 / 0.1);
+}
+.bi-cover-inside {
+  border-radius: 0.45rem 0.2rem 0.2rem 0.45rem;
+  background: var(--primary-pressed);
+}
+.bi-endpaper {
+  position: absolute;
+  inset: calc(var(--ph) * 0.018);
+  right: 0;
+  background:
+    linear-gradient(to left, oklch(0 0 0 / 0.14), transparent 14%),
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in oklab, var(--primary) 9%, transparent) 0 2px,
+      transparent 2px 9px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in oklab, var(--primary) 9%, transparent) 0 2px,
+      transparent 2px 9px
+    ),
+    var(--surface-soft);
+}
+
+/* Riffle pages: ruled cream paper with scribbles, no readable words. */
+.bi-sheet {
+  color: var(--line);
+  background:
+    linear-gradient(to right, oklch(0 0 0 / 0.13), transparent 13%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--pw) * 0.09 - 1px),
+      color-mix(in oklab, var(--line) 30%, transparent) calc(var(--pw) * 0.09 - 1px)
+        calc(var(--pw) * 0.09)
+    ),
+    var(--paper);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--line) 45%, transparent);
+}
+.bi-sheet.bi-back {
+  background:
+    linear-gradient(to left, oklch(0 0 0 / 0.13), transparent 13%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(var(--pw) * 0.09 - 1px),
+      color-mix(in oklab, var(--line) 30%, transparent) calc(var(--pw) * 0.09 - 1px)
+        calc(var(--pw) * 0.09)
+    ),
+    var(--paper);
+}
+.bi-sheet svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bi-shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(to right, oklch(0 0 0 / 0.22), oklch(0 0 0 / 0.04));
+}
+.bi-play .bi-shade {
+  animation: bi-shade var(--dur) ease-in-out calc(var(--lead, 0ms) + var(--at)) both;
+}
+.bi-gutter {
+  position: absolute;
+  left: 44%;
+  right: 44%;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(to right, transparent, oklch(0 0 0 / 0.16) 50%, transparent);
+  opacity: 0;
+}
+.bi-play .bi-gutter {
+  animation: bi-fade-in 300ms ease-out calc(var(--lead, 0ms) + 700ms) both;
+}
+
+.bi-skip {
+  position: absolute;
+  top: max(0.5rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  min-width: 3rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: opacity 200ms ease-out;
+}
+
+@keyframes bi-settle {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes bi-shadow-in {
+  from {
+    opacity: 0.4;
+    transform: scale(1.18);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes bi-shift {
+  from {
+    transform: translateX(-25%) scale(1);
+  }
+  to {
+    transform: translateX(0) scale(var(--open));
+  }
+}
+@keyframes bi-turn {
+  from {
+    transform: rotateY(0deg) translateZ(var(--z, 0px));
+  }
+  to {
+    transform: rotateY(-180deg) translateZ(var(--z, 0px));
+  }
+}
+@keyframes bi-shade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes bi-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
