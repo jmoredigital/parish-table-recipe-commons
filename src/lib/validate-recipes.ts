@@ -30,8 +30,12 @@ export function validateRecipes(recipes: readonly unknown[], categoryNames: read
       say(`category "${String(category)}" is not in src/data/categories.ts. Use one of: ${categoryNames.join(", ")}.`);
     }
 
-    if (!isAmount(r["servings"])) say("servings must be a number greater than 0.");
-    for (const key of ["prepMinutes", "cookMinutes"] as const) {
+    const servings = r["servings"];
+    if (servings != null) {
+      const range = Array.isArray(servings) && servings.length === 2 && isAmount(servings[0]) && isAmount(servings[1]) && servings[0] < servings[1];
+      if (!range && !isAmount(servings)) say("servings must be a number greater than 0, or a range like [4, 6]. Leave it out if it is not known.");
+    }
+    for (const key of ["prepMinutes", "cookMinutes", "totalMinutes"] as const) {
       const v = r[key];
       if (v != null && !(typeof v === "number" && Number.isFinite(v) && v >= 0)) say(`${key} must be a number of minutes.`);
     }
@@ -65,6 +69,17 @@ export function validateRecipes(recipes: readonly unknown[], categoryNames: read
     const photo = r["photo"];
     if (photo != null && !(isText(photo) && /^photos\/[^/].*\.(jpe?g|png|webp|avif)$/i.test(photo))) {
       say(`photo should look like "photos/my-picture.jpg" (a file in public/photos), or null.`);
+    }
+    const source = r["source"];
+    if (source != null) {
+      const src = (typeof source === "object" ? source : {}) as Record<string, unknown>;
+      if (!isText(src["name"])) say(`source should look like { name: "Pinch of Yum", url: "https://..." } (the url is optional).`);
+      else if (src["url"] != null && !(isText(src["url"]) && /^https:\/\/[^\s/]+\.[^\s]+$/.test(src["url"]))) {
+        say(`source url "${String(src["url"])}" must be a full https:// address.`);
+      }
+    }
+    for (const key of ["description", "notes", "timeNote", "yield"] as const) {
+      if (r[key] != null && !isText(r[key])) say(`${key} must be words, or left out.`);
     }
     const tags = r["tags"];
     if (tags != null && !(Array.isArray(tags) && tags.every(isText))) say("tags must be a list of words.");

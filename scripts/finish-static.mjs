@@ -1,7 +1,7 @@
 // Runs after `vite build --config vite.static.config.ts`.
 // Checks the prerendered site in dist/client and adds what a static host needs:
 // .nojekyll, robots.txt and a sitemap.xml built from the pages that were actually prerendered.
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const out = join(process.cwd(), "dist", "client");
@@ -44,6 +44,22 @@ if (stray.size) fail(`These links ignore the base path "${base}":\n  ${[...stray
 
 writeFileSync(join(out, ".nojekyll"), "");
 
+// Photos that no recipe uses (originals kept in public/photos for later) are left out of the deployed site.
+const photoDir = join(out, "photos");
+if (existsSync(photoDir)) {
+  let code = pages.map((p) => p.html).join("\n");
+  (function read(dir) {
+    for (const name of readdirSync(dir)) {
+      const full = join(dir, name);
+      if (statSync(full).isDirectory()) read(full);
+      else if (/\.(?:js|mjs)$/.test(name)) code += readFileSync(full, "utf8");
+    }
+  })(out);
+  const dropped = readdirSync(photoDir).filter((name) => !code.includes(`photos/${name}`));
+  for (const name of dropped) rmSync(join(photoDir, name));
+  if (dropped.length) console.log(`[build:static] Left out ${dropped.length} unused file(s) from photos/: ${dropped.join(", ")}`);
+}
+
 const noindex = /<meta[^>]+name="robots"[^>]+noindex/i.test(home);
 const origin = (process.env.VITE_SITE_URL || process.env.SITE_URL || "").replace(/\/+$/, "");
 const robots = ["User-agent: *", noindex ? "Disallow: /" : "Allow: /"];
@@ -57,7 +73,8 @@ if (noindex) {
 } else {
   const today = new Date().toISOString().slice(0, 10);
   const urls = pages
-    .filter((p) => p.path !== "not-found/" && !/<meta[^>]+name="robots"[^>]+noindex/i.test(p.html))
+    // /contributor/<name>/ is a second address for /contributors/<name>/ (its canonical), so only the latter is listed.
+    .filter((p) => p.path !== "not-found/" && !p.path.startsWith("contributor/") && !/<meta[^>]+name="robots"[^>]+noindex/i.test(p.html))
     .map((p) => `  <url><loc>${origin}${base}${p.path}</loc><lastmod>${today}</lastmod></url>`);
   writeFileSync(
     join(out, "sitemap.xml"),

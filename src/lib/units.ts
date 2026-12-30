@@ -290,8 +290,9 @@ export function scaleYield(text: string, factor: number): string {
   return text.slice(0, m.index) + shown + tail;
 }
 
-/** Servings at a recipe size: 6 at ½× -> "3", 6 at 1½ -> "9". */
-export function scaleServings(servings: number, factor: number): string {
+/** Servings at a recipe size: 6 at ½× -> "3", 6 at 1½ -> "9", [4, 6] at 2× -> "8–12". */
+export function scaleServings(servings: number | [number, number], factor: number): string {
+  if (Array.isArray(servings)) return range(formatFraction(servings[0] * factor), formatFraction(servings[1] * factor));
   return formatFraction(servings * factor);
 }
 

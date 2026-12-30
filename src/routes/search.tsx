@@ -11,7 +11,7 @@ export const Route = createFileRoute("/search")({
   head: () =>
     pageHead({
       title: "Search recipes",
-      description: "Search the Holy Trinity Parish Cookbook by recipe name, contributor, ingredient or tag.",
+      description: "Search the Holy Trinity Parish Cookbook by recipe name, contributor or ingredient.",
       path: "/search",
     }),
   component: SearchPage,
@@ -46,7 +46,7 @@ function SearchPage() {
       <div className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-20 -mx-2 mb-4 bg-background/95 px-2 py-3 backdrop-blur-md">
         <SearchBox value={text} onChange={setText} id="search-page-input" />
       </div>
-      <SearchResults query={text} idle={<p className="text-muted-foreground">Type a recipe name, a cook’s name, an ingredient such as “butter”, or a word like “potluck”.</p>} />
+      <SearchResults query={text} idle={<p className="text-muted-foreground">Type a recipe name, a contributor’s name, or an ingredient such as “butter”.</p>} />
     </div>
   );
 }

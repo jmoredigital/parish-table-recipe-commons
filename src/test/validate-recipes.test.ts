@@ -48,6 +48,19 @@ describe("recipe data check", () => {
     expect(validateRecipes([{ ...good, ingredients: [{ quantity: "2", item: "eggs" }] }], names)[0]).toContain("quantity");
     expect(validateRecipes([{ ...good, photo: "/pie.jpg" }], names)[0]).toContain("photo");
   });
+  it("lets servings and times be left out, and accepts a servings range", () => {
+    const { servings: _servings, ...bare } = good;
+    expect(validateRecipes([bare], names)).toEqual([]);
+    expect(validateRecipes([{ ...good, servings: [4, 6] }], names)).toEqual([]);
+    expect(validateRecipes([{ ...good, servings: [6, 4] }], names)[0]).toContain("servings");
+    expect(validateRecipes([{ ...good, totalMinutes: "45" }], names)[0]).toContain("totalMinutes");
+  });
+  it("checks the source credit", () => {
+    expect(validateRecipes([{ ...good, source: { name: "Pinch of Yum", url: "https://pinchofyum.com/x" } }], names)).toEqual([]);
+    expect(validateRecipes([{ ...good, source: { name: "A printed cookbook" } }], names)).toEqual([]);
+    expect(validateRecipes([{ ...good, source: "Pinch of Yum" }], names)[0]).toContain("source");
+    expect(validateRecipes([{ ...good, source: { name: "Site", url: "pinchofyum.com" } }], names)[0]).toContain("https://");
+  });
   it("stops the build with one message that lists every problem", () => {
     const bad = [{ ...good, category: "Nope", steps: [""] }];
     expect(() => assertValidRecipes(bad, names)).toThrow(/2 problems[\s\S]*category "Nope"[\s\S]*step 1 is empty/);

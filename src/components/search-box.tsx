@@ -36,7 +36,7 @@ export function SearchBox({ value, onChange, id = "recipe-search" }: { value: st
         spellCheck={false}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search by recipe, cook or ingredient"
+        placeholder="Search by recipe or contributor"
         className="h-14 w-full rounded-full border border-input bg-popover pl-13 pr-14 text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
       />
       {value && (
@@ -69,7 +69,7 @@ export function SearchResults({ query, idle }: { query: string; idle?: React.Rea
         found.length ? (
           <RecipeGrid recipes={found} />
         ) : (
-          <EmptyState>Try a shorter word, an ingredient such as “butter”, or the name of the cook.</EmptyState>
+          <EmptyState>Try a shorter word, a contributor’s name, or an ingredient such as “butter”.</EmptyState>
         )
       ) : (
         idle

@@ -17,8 +17,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-md print:hidden">
-        <div className="safe-area-x mx-auto grid min-h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-          <Link to="/" className="flex min-h-12 min-w-0 items-center gap-2.5 font-display text-lg font-semibold leading-tight sm:text-xl" aria-label={`${site.title} home`}>
+        <div className="safe-area-x mx-auto grid min-h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:gap-3">
+          <Link to="/" className="flex min-h-12 min-w-0 items-center gap-2 sm:gap-2.5 font-display text-base font-semibold leading-tight min-[400px]:text-lg sm:text-xl" aria-label={`${site.title} home`}>
             {site.logo ? (
               <img src={asset(site.logo)} alt="" aria-hidden="true" width={248} height={376} className="h-11 w-auto shrink-0" />
             ) : (
@@ -31,12 +31,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <nav aria-label="Main" className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Link
               to="/contributors/"
-              aria-label="Contributors"
-              title="Contributors"
-              className="flex size-12 items-center justify-center rounded-full border border-border bg-surface-soft transition-colors hover:bg-surface sm:w-auto sm:gap-2 sm:px-4 sm:font-semibold"
+              className="flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-surface-soft px-3 text-small font-semibold transition-colors hover:bg-surface sm:px-4"
             >
-              <UsersRound className="size-5" />
-              <span className="hidden text-small sm:inline">Contributors</span>
+              <UsersRound className="hidden size-5 sm:block" aria-hidden="true" />
+              Community
             </Link>
             <Link
               to="/search/"

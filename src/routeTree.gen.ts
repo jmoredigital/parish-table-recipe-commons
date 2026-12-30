@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as NotFoundRouteImport } from './routes/not-found'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as ContributorSlugRouteImport } from './routes/contributor.$slug'
 import { Route as ContributorsIndexRouteImport } from './routes/contributors.index'
 import { Route as ContributorsSlugRouteImport } from './routes/contributors.$slug'
 import { Route as RecipesIdRouteImport } from './routes/recipes.$id'
@@ -37,6 +38,11 @@ const CategorySlugRoute = CategorySlugRouteImport.update({
   path: '/category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContributorSlugRoute = ContributorSlugRouteImport.update({
+  id: '/contributor/$slug',
+  path: '/contributor/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContributorsIndexRoute = ContributorsIndexRouteImport.update({
   id: '/contributors/',
   path: '/contributors/',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/not-found': typeof NotFoundRoute
   '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/contributor/$slug': typeof ContributorSlugRoute
   '/contributors/$slug': typeof ContributorsSlugRoute
   '/recipes/$id': typeof RecipesIdRoute
   '/contributors/': typeof ContributorsIndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/not-found': typeof NotFoundRoute
   '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/contributor/$slug': typeof ContributorSlugRoute
   '/contributors/$slug': typeof ContributorsSlugRoute
   '/recipes/$id': typeof RecipesIdRoute
   '/contributors': typeof ContributorsIndexRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/not-found': typeof NotFoundRoute
   '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
+  '/contributor/$slug': typeof ContributorSlugRoute
   '/contributors/$slug': typeof ContributorsSlugRoute
   '/recipes/$id': typeof RecipesIdRoute
   '/contributors/': typeof ContributorsIndexRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/not-found'
     | '/search'
     | '/category/$slug'
+    | '/contributor/$slug'
     | '/contributors/$slug'
     | '/recipes/$id'
     | '/contributors/'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/not-found'
     | '/search'
     | '/category/$slug'
+    | '/contributor/$slug'
     | '/contributors/$slug'
     | '/recipes/$id'
     | '/contributors'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/not-found'
     | '/search'
     | '/category/$slug'
+    | '/contributor/$slug'
     | '/contributors/$slug'
     | '/recipes/$id'
     | '/contributors/'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   NotFoundRoute: typeof NotFoundRoute
   SearchRoute: typeof SearchRoute
   CategorySlugRoute: typeof CategorySlugRoute
+  ContributorSlugRoute: typeof ContributorSlugRoute
   ContributorsSlugRoute: typeof ContributorsSlugRoute
   RecipesIdRoute: typeof RecipesIdRoute
   ContributorsIndexRoute: typeof ContributorsIndexRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contributor/$slug': {
+      id: '/contributor/$slug'
+      path: '/contributor/$slug'
+      fullPath: '/contributor/$slug'
+      preLoaderRoute: typeof ContributorSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contributors/': {
       id: '/contributors/'
       path: '/contributors'
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotFoundRoute: NotFoundRoute,
   SearchRoute: SearchRoute,
   CategorySlugRoute: CategorySlugRoute,
+  ContributorSlugRoute: ContributorSlugRoute,
   ContributorsSlugRoute: ContributorsSlugRoute,
   RecipesIdRoute: RecipesIdRoute,
   ContributorsIndexRoute: ContributorsIndexRoute,

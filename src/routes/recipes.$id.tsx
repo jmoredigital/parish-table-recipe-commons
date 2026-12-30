@@ -4,14 +4,13 @@ import { useState } from "react";
 import { CookMode } from "@/components/cook-mode";
 import { IngredientList } from "@/components/ingredient-list";
 import { BackLink } from "@/components/page-header";
-import { SAMPLE_NOTE } from "@/components/recipe-card";
 import { RecipeImage } from "@/components/recipe-image";
 import { SizeChooser } from "@/components/size-chooser";
 import { Button } from "@/components/ui/button";
-import { categoryOf, findRecipe, formatMinutes, slugify, totalMinutes, type CookbookRecipe } from "@/lib/cookbook";
+import { baseServings, categoryOf, findRecipe, formatMinutes, slugify, totalMinutes, type CookbookRecipe } from "@/lib/cookbook";
 import { useIngredientChecks, useUnitPreference } from "@/lib/device-storage";
 import { pageHead } from "@/lib/seo";
-import { convertTemperatures, formatFraction, scaleServings, scaleYield, sizeLabel, sizeName } from "@/lib/units";
+import { convertTemperatures, scaleServings, scaleYield, sizeLabel, sizeName } from "@/lib/units";
 
 export const Route = createFileRoute("/recipes/$id")({
   loader: ({ params }) => {
@@ -23,8 +22,8 @@ export const Route = createFileRoute("/recipes/$id")({
       ? pageHead({
           title: recipe.title,
           description: recipe.description
-            ? `${recipe.description} ${recipe.sample ? "A sample recipe" : `From the kitchen of ${recipe.contributor}`} in the Holy Trinity Parish Cookbook.`
-            : `${recipe.title}, ${recipe.sample ? "a sample recipe" : `from the kitchen of ${recipe.contributor}`} in the Holy Trinity Parish Cookbook.`,
+            ? `${recipe.description} From the kitchen of ${recipe.contributor} in the Holy Trinity Parish Cookbook.`
+            : `${recipe.title}, from the kitchen of ${recipe.contributor} in the Holy Trinity Parish Cookbook.`,
           path: `/recipes/${recipe.id}`,
         })
       : pageHead({ title: "Recipe not found", path: "/" });
@@ -50,19 +49,26 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
   const checks = useIngredientChecks(recipe.id, recipe.ingredients.length);
   const category = categoryOf(recipe);
 
-  const base = recipe.servings;
-  const servings = base * factor;
-  const setServings = (n: number) => setFactor(n / base);
+  // Servings are optional: without them the size buttons still work and the servings stepper is left out.
+  const base = baseServings(recipe);
+  const servings = base == null ? null : base * factor;
+  const serves = recipe.servings == null ? null : scaleServings(recipe.servings, factor);
   const steps = recipe.steps.map((s) => convertTemperatures(s, units));
   const total = totalMinutes(recipe);
+  // Only what the contributor gave is shown: no "0 min", no empty boxes.
   const stats = [
-    { icon: Clock3, label: "Prep", value: formatMinutes(recipe.prepMinutes) },
-    { icon: Flame, label: "Cook", value: formatMinutes(recipe.cookMinutes) },
-    { icon: Timer, label: "Total", value: formatMinutes(total) },
-    { icon: UsersRound, label: "Serves", value: scaleServings(base, factor) },
+    ...(recipe.prepMinutes != null ? [{ icon: Clock3, label: "Prep", value: formatMinutes(recipe.prepMinutes) }] : []),
+    ...(recipe.cookMinutes != null ? [{ icon: Flame, label: "Cook", value: formatMinutes(recipe.cookMinutes) }] : []),
+    ...(total != null ? [{ icon: Timer, label: "Total", value: formatMinutes(total) }] : []),
+    ...(serves != null ? [{ icon: UsersRound, label: "Serves", value: serves }] : []),
   ];
   const makes = recipe.yield ? scaleYield(recipe.yield, factor) : null;
-  const sizeNote = `${factor === 1 ? "Full recipe" : `${sizeLabel(factor)} recipe`} · serves ${scaleServings(base, factor)}${makes ? ` · makes ${makes}` : ""} · ${units === "metric" ? "metric" : "US"} measures`;
+  const sizeNote = [
+    factor === 1 ? "Full recipe" : `${sizeLabel(factor)} recipe`,
+    ...(serves != null ? [`serves ${serves}`] : []),
+    ...(makes ? [`makes ${makes}`] : []),
+    `${units === "metric" ? "metric" : "US"} measures`,
+  ].join(" · ");
 
   return (
     <article className="mx-auto max-w-5xl pb-24 print:max-w-none print:pb-0">
@@ -93,31 +99,42 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
 
       <header className="mt-7 max-w-3xl print:mt-0">
         <h1 className="text-display print:text-[22pt]">{recipe.title}</h1>
-        {recipe.sample ? (
-          <p className="mt-3 inline-block rounded-full bg-surface px-4 py-1.5 text-small font-semibold print:bg-transparent print:px-0">{SAMPLE_NOTE}</p>
-        ) : (
-          <p className="mt-3 text-lg">
-            From the kitchen of{" "}
-            <Link to="/contributors/$slug/" params={{ slug: slugify(recipe.contributor) }} className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover">
-              {recipe.contributor}
-            </Link>
+        <p className="mt-3 text-lg">
+          From the kitchen of{" "}
+          <Link to="/contributors/$slug/" params={{ slug: slugify(recipe.contributor) }} className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover">
+            {recipe.contributor}
+          </Link>
+        </p>
+        {recipe.source && (
+          <p className="mt-1 text-small text-muted-foreground">
+            Recipe from{" "}
+            {recipe.source.url ? (
+              <a href={recipe.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover print:min-h-0">
+                {recipe.source.name}
+              </a>
+            ) : (
+              <span className="font-semibold text-foreground">{recipe.source.name}</span>
+            )}
           </p>
         )}
         {recipe.description && <p className="mt-4 text-lg text-muted-foreground print:hidden">{recipe.description}</p>}
         <p className="mt-1 hidden text-[11pt] print:block">{sizeNote}</p>
       </header>
 
-      <ul className="mt-6 grid grid-cols-2 gap-3 sm:max-w-2xl sm:grid-cols-4 print:hidden">
-        {stats.map(({ icon: Icon, label, value }) => (
-          <li key={label} className="min-w-0 rounded-2xl bg-surface px-3 py-3 sm:px-4">
-            <span className="flex items-center gap-1.5 text-small font-semibold text-muted-foreground">
-              <Icon className="size-4 shrink-0" />
-              {label}
-            </span>
-            <span className="mt-0.5 block font-semibold">{value}</span>
-          </li>
-        ))}
-      </ul>
+      {stats.length > 0 && (
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:max-w-2xl sm:grid-cols-4 print:hidden">
+          {stats.map(({ icon: Icon, label, value }) => (
+            <li key={label} className="min-w-0 rounded-2xl bg-surface px-3 py-3 sm:px-4">
+              <span className="flex items-center gap-1.5 text-small font-semibold text-muted-foreground">
+                <Icon className="size-4 shrink-0" />
+                {label}
+              </span>
+              <span className="mt-0.5 block font-semibold">{value}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {recipe.timeNote && <p className="mt-3 text-muted-foreground print:hidden">{recipe.timeNote}</p>}
       {makes && (
         <p className="mt-3 text-muted-foreground print:hidden">
           Makes <span className="font-semibold text-foreground">{makes}</span>
@@ -142,17 +159,19 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
           </h2>
           <div className="mb-4 flex flex-wrap items-center gap-2 print:hidden">
             <SizeChooser factor={factor} onChange={setFactor} />
-            <div role="group" aria-label="Servings" className="flex items-center rounded-full border border-border bg-surface-soft">
-              <button type="button" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setServings(Math.max(1, Math.ceil(servings) - 1))} className="flex size-12 items-center justify-center rounded-full disabled:opacity-40">
-                <Minus className="size-4" />
-              </button>
-              <span className="min-w-20 text-center text-small font-semibold" aria-live="polite">
-                {formatFraction(servings)} serving{Math.abs(servings - 1) < 0.01 ? "" : "s"}
-              </span>
-              <button type="button" aria-label="More servings" disabled={servings >= MAX_SERVINGS} onClick={() => setServings(Math.min(MAX_SERVINGS, Math.floor(servings) + 1))} className="flex size-12 items-center justify-center rounded-full disabled:opacity-40">
-                <Plus className="size-4" />
-              </button>
-            </div>
+            {base != null && servings != null && (
+              <div role="group" aria-label="Servings" className="flex items-center rounded-full border border-border bg-surface-soft">
+                <button type="button" aria-label="Fewer servings" disabled={servings <= 1} onClick={() => setFactor(Math.max(1, Math.ceil(servings) - 1) / base)} className="flex size-12 items-center justify-center rounded-full disabled:opacity-40">
+                  <Minus className="size-4" />
+                </button>
+                <span className="min-w-20 px-1 text-center text-small font-semibold" aria-live="polite">
+                  {serves} serving{serves === "1" ? "" : "s"}
+                </span>
+                <button type="button" aria-label="More servings" disabled={servings >= MAX_SERVINGS} onClick={() => setFactor(Math.min(MAX_SERVINGS, Math.floor(servings) + 1) / base)} className="flex size-12 items-center justify-center rounded-full disabled:opacity-40">
+                  <Plus className="size-4" />
+                </button>
+              </div>
+            )}
             <div role="radiogroup" aria-label="Units" className="flex rounded-full border border-border bg-surface-soft p-1 text-small font-semibold">
               {(["us", "metric"] as const).map((u) => (
                 <Button variant="ghost" key={u} role="radio" aria-checked={units === u} onClick={() => setUnits(u)} className={`min-h-12 rounded-full px-4 ${units === u ? "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed" : ""}`}>
@@ -200,7 +219,6 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
           <p className="whitespace-pre-wrap">{recipe.notes}</p>
         </section>
       )}
-      {recipe.source && <p className="mt-6 max-w-3xl text-small text-muted-foreground print:hidden">Source: {recipe.source}</p>}
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-safe backdrop-blur-md print:hidden">
         <div className="safe-area-x mx-auto max-w-3xl py-3">

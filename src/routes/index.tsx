@@ -78,7 +78,6 @@ function Cover() {
   const searching = query.trim().length > 0;
   const recent = recentRecipes(site.recentCount);
   const people = contributors();
-  const hasSamples = allRecipes.some((r) => r.sample);
 
   return (
     <div>
@@ -162,12 +161,7 @@ function Cover() {
               <h2 id="recent-heading" className="text-h2">
                 Recently added
               </h2>
-              {hasSamples && (
-                <p className="mb-5 mt-1 text-small text-muted-foreground">
-                  These are sample recipes. They will be replaced with the parish’s own.
-                </p>
-              )}
-              <div className={hasSamples ? "" : "mt-5"}>
+              <div className="mt-5">
                 <RecipeGrid recipes={recent} />
               </div>
             </section>
@@ -185,8 +179,8 @@ function Cover() {
                 <span className="text-h3 block">Meet the contributors</span>
                 <span className="block text-small text-muted-foreground">
                   {people.length === 1
-                    ? "See who shared recipes"
-                    : `${people.length} cooks have shared recipes`}{" "}
+                    ? `${people[0]?.name ?? "One contributor"} has shared ${countLabel(allRecipes.length)}`
+                    : `${people.length} contributors have shared ${countLabel(allRecipes.length)}`}{" "}
                   — find every recipe from one kitchen.
                 </span>
               </span>

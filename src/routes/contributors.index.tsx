@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/contributors/")({
   head: () =>
     pageHead({
-      title: "Contributors",
+      title: "Community",
       description: "Everyone who shared a recipe with the Holy Trinity Parish Cookbook, A to Z, with the recipes from each kitchen.",
       path: "/contributors",
     }),
@@ -19,8 +19,8 @@ function ContributorsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <BackLink />
-      <PageHeader title="Contributors">Everyone who shared a recipe, A to Z. Choose a name to see the recipes from her kitchen.</PageHeader>
-      <ul className="overflow-hidden rounded-2xl border border-border bg-surface">
+      <PageHeader title="Community">Everyone who shared a recipe, A to Z. Choose a name to see the recipes from her kitchen.</PageHeader>
+      <ul aria-label="Contributors" className="overflow-hidden rounded-2xl border border-border bg-surface">
         {people.map((person) => (
           <li key={person.slug} className="border-b border-border last:border-b-0">
             <Link

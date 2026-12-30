@@ -64,20 +64,22 @@ export interface Recipe<Category extends string = string> {
   /** Must match a name in src/data/categories.ts exactly. */
   category: Category;
   description?: string;
-  /** How many people it serves (a number, so it can be scaled). */
-  servings: number;
+  /** How many people it serves: 8, or a range such as [4, 6]. Leave out when it is not known. */
+  servings?: Quantity;
   /** What it makes, e.g. "24 cookies" or "1 loaf". */
   yield?: string;
   prepMinutes?: number;
   cookMinutes?: number;
+  /** Only when the total is not simply prep + cook. */
+  totalMinutes?: number;
+  /** Words for a time that is not a plain number: "About 2 hours for the sauce". */
+  timeNote?: string;
   ingredients: Ingredient[];
   steps: string[];
   notes?: string;
-  /** Where the recipe came from, e.g. "Adapted from my mother's recipe card". */
-  source?: string;
+  /** Credit for where the recipe came from, shown as "Recipe from <name>". With `url` the name is a link. */
+  source?: { name: string; url?: string };
   /** A file in public/photos, written as "photos/apple-pie.jpg", or null for no photo. */
   photo?: string | null;
   tags?: string[];
-  /** Only for the placeholder recipes that ship with the site. */
-  sample?: boolean;
 }
