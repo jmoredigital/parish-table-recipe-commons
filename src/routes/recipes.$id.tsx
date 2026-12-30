@@ -82,7 +82,7 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
       )}
 
       {category ? (
-        <Link to="/category/$slug/" params={{ slug: category.slug }} className="mb-4 inline-flex min-h-12 items-center gap-2 font-semibold underline-offset-4 hover:underline print:hidden">
+        <Link to="/category/$slug/" params={{ slug: category.slug }} className="mb-4 inline-flex min-h-12 items-center gap-2 font-semibold text-primary underline-offset-4 hover:text-primary-hover hover:underline print:hidden">
           ← {category.name}
         </Link>
       ) : (
@@ -98,7 +98,7 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
         ) : (
           <p className="mt-3 text-lg">
             From the kitchen of{" "}
-            <Link to="/contributors/$slug/" params={{ slug: slugify(recipe.contributor) }} className="font-semibold underline underline-offset-4">
+            <Link to="/contributors/$slug/" params={{ slug: slugify(recipe.contributor) }} className="font-semibold text-primary underline underline-offset-4 hover:text-primary-hover">
               {recipe.contributor}
             </Link>
           </p>
@@ -155,7 +155,7 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
             </div>
             <div role="radiogroup" aria-label="Units" className="flex rounded-full border border-border bg-surface-soft p-1 text-small font-semibold">
               {(["us", "metric"] as const).map((u) => (
-                <Button variant="ghost" key={u} role="radio" aria-checked={units === u} onClick={() => setUnits(u)} className={`min-h-12 rounded-full px-4 ${units === u ? "bg-primary text-primary-foreground hover:bg-primary" : ""}`}>
+                <Button variant="ghost" key={u} role="radio" aria-checked={units === u} onClick={() => setUnits(u)} className={`min-h-12 rounded-full px-4 ${units === u ? "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed" : ""}`}>
                   {u === "us" ? "US" : "Metric"}
                 </Button>
               ))}
@@ -169,7 +169,7 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
           <IngredientList ingredients={recipe.ingredients} factor={factor} units={units} checked={checks.checked} onToggle={checks.toggle} />
           <div className="mt-2 min-h-12 print:hidden">
             {checks.checked.size > 0 && (
-              <Button variant="ghost" onClick={checks.clear} className="min-h-12 rounded-full px-3 text-base underline underline-offset-4">
+              <Button variant="ghost" onClick={checks.clear} className="min-h-12 rounded-full px-3 text-base text-primary underline underline-offset-4 hover:text-primary-hover">
                 Clear checks
               </Button>
             )}
@@ -207,7 +207,7 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
           <button
             type="button"
             onClick={() => { setStep(0); setCooking(true); }}
-            className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-primary text-lg font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            className="flex min-h-[60px] w-full items-center justify-center gap-3 rounded-2xl bg-primary text-lg font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 hover:bg-primary-hover active:bg-primary-pressed active:translate-y-0"
           >
             <ChefHat className="size-6" />
             Start cooking

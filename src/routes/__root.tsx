@@ -19,7 +19,7 @@ import { asset } from "../lib/base";
 
 
 const buttonClass =
-  "inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-5 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5";
+  "inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-5 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 hover:bg-primary-hover active:bg-primary-pressed";
 
 function NotFoundComponent() {
   return <ClientOnly><NotFoundContent /></ClientOnly>;
@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: site.description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "theme-color", content: "#fbf6ef" },
+      { name: "theme-color", content: "#86262e" },
       ...(site.noindex ? [{ name: "robots", content: "noindex, nofollow" }] : []),
     ],
     links: [

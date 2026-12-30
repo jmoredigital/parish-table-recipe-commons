@@ -62,7 +62,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               © <span suppressHydrationWarning>{year}</span> {site.copyrightName}. All rights reserved.
             </p>
             <p>
-              <a href={site.credit.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground">
+              <a href={site.credit.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-primary underline underline-offset-4 hover:text-primary-hover">
                 {site.credit.label}
               </a>
             </p>

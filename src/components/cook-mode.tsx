@@ -147,7 +147,7 @@ export function CookMode({
           <div className="flex flex-wrap items-center justify-between gap-2 px-2 py-3">
             <SizeChooser factor={factor} onChange={onScale} />
             {checked.size > 0 && (
-              <Button variant="ghost" onClick={onClearChecks} className="min-h-12 rounded-full px-4 text-base underline underline-offset-4">
+              <Button variant="ghost" onClick={onClearChecks} className="min-h-12 rounded-full px-4 text-base text-primary underline underline-offset-4 hover:text-primary-hover">
                 Clear checks
               </Button>
             )}

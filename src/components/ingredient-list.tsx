@@ -47,7 +47,7 @@ export function IngredientList({
                   >
                     <span
                       aria-hidden="true"
-                      className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 print:mt-1 print:size-3.5 print:rounded-sm print:border ${on ? "border-foreground bg-foreground text-background print:bg-transparent" : "border-line"}`}
+                      className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md border-2 print:mt-1 print:size-3.5 print:rounded-sm print:border ${on ? "border-primary bg-primary text-primary-foreground print:bg-transparent" : "border-line"}`}
                     >
                       {on && <Check className="size-4 print:hidden" strokeWidth={3} />}
                     </span>

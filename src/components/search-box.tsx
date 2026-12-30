@@ -37,7 +37,7 @@ export function SearchBox({ value, onChange, id = "recipe-search" }: { value: st
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search by recipe, cook or ingredient"
-        className="h-14 w-full rounded-full border border-input bg-popover pl-13 pr-14 text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="h-14 w-full rounded-full border border-input bg-popover pl-13 pr-14 text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary"
       />
       {value && (
         <button

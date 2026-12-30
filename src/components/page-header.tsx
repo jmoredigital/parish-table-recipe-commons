@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 export function BackLink({ to = "/", children = "Cookbook home" }: { to?: "/" | "/contributors/"; children?: ReactNode }) {
   return (
-    <Link to={to} className="mb-4 inline-flex min-h-12 items-center gap-2 font-semibold print:hidden">
+    <Link to={to} className="mb-4 inline-flex min-h-12 items-center gap-2 font-semibold text-primary hover:text-primary-hover print:hidden">
       <ArrowLeft className="size-5" />
       {children}
     </Link>

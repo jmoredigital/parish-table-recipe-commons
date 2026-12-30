@@ -15,7 +15,7 @@ export function SizeChooser({ factor, onChange, className = "" }: { factor: numb
             aria-checked={on}
             aria-label={`${sizeLabel(m)}, ${sizeName(m)}`}
             onClick={() => onChange(m)}
-            className={`min-h-12 min-w-12 rounded-full px-3 ${on ? "bg-primary text-primary-foreground hover:bg-primary" : ""}`}
+            className={`min-h-12 min-w-12 rounded-full px-3 ${on ? "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-pressed" : ""}`}
           >
             {sizeLabel(m)}
           </Button>
