@@ -37,6 +37,11 @@ describe("scaling", () => {
     expect(formatAmount({ quantity: 1, unit: "cup" }, 0.5, "us")).toBe("½ cup");
     expect(ingredientLine({ quantity: 3, item: "eggs" }, 0.5, "us")).toBe("1½ eggs");
   });
+  it("never shows less than one pinch or dash", () => {
+    expect(formatAmount({ quantity: 1, unit: "pinch" }, 0.5, "us")).toBe("1 pinch");
+    expect(formatAmount({ quantity: 1, unit: "dash" }, 0.5, "metric")).toBe("1 dash");
+    expect(formatAmount({ quantity: 1, unit: "pinch" }, 3, "us")).toBe("3 pinches");
+  });
   it("doubles and triples with plural cups", () => {
     expect(formatAmount({ quantity: 0.75, unit: "cup" }, 2, "us")).toBe("1½ cups");
     expect(formatAmount({ quantity: 1.5, unit: "cup" }, 3, "us")).toBe("4½ cups");

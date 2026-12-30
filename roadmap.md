@@ -7,4 +7,7 @@
 - [x] Domain-root build and browser checks
 - [x] All-page phone overflow checks with fonts loaded and blocked (180 combinations)
 
-Content still needed from the parish (not a software task): the real logo, Lilli's welcome words and the real recipes.
+- [x] Parish logo on the cover and header, cream-backed icons, confirmed parish name and address
+- [x] Developer review pass: CI test command, GitHub Pages simulation at both base paths, scaling spot-checks
+
+Content still needed from the parish (not a software task): Lilli's welcome words, the real recipes, and a larger or vector copy of the logo if one exists.

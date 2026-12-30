@@ -5,7 +5,7 @@ import { LogoSlot } from "@/components/logo-slot";
 import { RecipeGrid } from "@/components/recipe-card";
 import { Reveal } from "@/components/reveal";
 import { SearchBox, SearchResults } from "@/components/search-box";
-import { parishLine, site } from "@/config/site";
+import { site } from "@/config/site";
 import { categories } from "@/data/categories";
 import { allRecipes, contributors, countLabel, recentRecipes, recipesIn } from "@/lib/cookbook";
 import { pageHead } from "@/lib/seo";
@@ -61,7 +61,11 @@ function Cover() {
         </h1>
         {site.showParishLineOnCover && (
           <p className="rise-in mx-auto mt-3 max-w-xl text-balance text-small text-muted-foreground" style={{ "--delay": "200ms" } as CSSProperties}>
-            {parishLine}
+            <span className="block sm:inline">{site.parishFullName}</span>
+            <span className="hidden sm:inline"> · </span>
+            <span className="block sm:inline">
+              {site.address.street}, {site.address.city}, {site.address.state}
+            </span>
           </p>
         )}
         <div className="rise-in mx-auto mt-5 max-w-2xl" style={{ "--delay": "260ms" } as CSSProperties}>

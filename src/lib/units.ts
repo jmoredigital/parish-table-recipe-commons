@@ -236,6 +236,11 @@ export function formatAmount(
   const counted = range(formatFraction(lo), hi != null ? formatFraction(hi) : null);
   if (!unit) return counted;
   const info = UNIT_INFO[unit];
+  if (unit === "pinch" || unit === "dash") {
+    // Nobody measures half a pinch: these stay whole and never drop below one.
+    const whole = (n: number) => Math.max(1, Math.round(n));
+    return `${range(formatFraction(whole(lo)), hi != null ? formatFraction(whole(hi)) : null)} ${label(unit, isPlural(whole(hi ?? lo)))}`;
+  }
   if (info.kind === "count") return `${counted} ${label(unit, isPlural(hi ?? lo))}`;
   const baseLo = lo * info.base;
   const baseHi = hi != null ? hi * info.base : null;
