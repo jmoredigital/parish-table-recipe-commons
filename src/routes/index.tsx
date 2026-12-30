@@ -5,13 +5,32 @@ import { LogoSlot } from "@/components/logo-slot";
 import { RecipeGrid } from "@/components/recipe-card";
 import { Reveal } from "@/components/reveal";
 import { SearchBox, SearchResults } from "@/components/search-box";
-import { site } from "@/config/site";
+import { parishLine, site } from "@/config/site";
 import { categories } from "@/data/categories";
 import { allRecipes, contributors, countLabel, recentRecipes, recipesIn } from "@/lib/cookbook";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead({ path: "/" }),
+  head: () => ({
+    ...pageHead({ path: "/" }),
+    // Only what the parish has confirmed: its name and street address.
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: site.parishFullName,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: site.address.street,
+            addressLocality: site.address.city,
+            addressRegion: site.address.state,
+          },
+        }),
+      },
+    ],
+  }),
   component: Cover,
 });
 
@@ -32,19 +51,24 @@ function Cover() {
 
   return (
     <div>
-      <section className="pb-8 pt-2 sm:pb-10 sm:pt-6">
-        <div className="rise-in flex items-center gap-4">
-          <LogoSlot className="shrink-0" />
-          <p className="min-w-0 font-display text-xl font-medium text-muted-foreground sm:text-2xl">{site.parishName}</p>
+      <section className="pb-8 pt-2 text-center sm:pb-10 sm:pt-6">
+        <div className="rise-in flex flex-col items-center">
+          <LogoSlot />
+          <p className="mt-5 font-display text-xl font-medium text-muted-foreground sm:text-2xl">{site.parishName}</p>
         </div>
-        <h1 className="rise-in text-display mt-6 max-w-3xl text-balance" style={{ "--delay": "120ms" } as CSSProperties}>
+        <h1 className="rise-in text-display mx-auto mt-2 max-w-3xl text-balance" style={{ "--delay": "120ms" } as CSSProperties}>
           {site.title}
         </h1>
-        <div className="rise-in mt-5 max-w-2xl" style={{ "--delay": "260ms" } as CSSProperties}>
+        {site.showParishLineOnCover && (
+          <p className="rise-in mx-auto mt-3 max-w-xl text-balance text-small text-muted-foreground" style={{ "--delay": "200ms" } as CSSProperties}>
+            {parishLine}
+          </p>
+        )}
+        <div className="rise-in mx-auto mt-5 max-w-2xl" style={{ "--delay": "260ms" } as CSSProperties}>
           <p className="text-lg text-muted-foreground">{site.welcome}</p>
           {site.welcomeIsPlaceholder && <p className="mt-2 text-small text-muted-foreground">Placeholder welcome — the parish’s own words will go here.</p>}
         </div>
-        <div className="rise-in mt-7 max-w-2xl" style={{ "--delay": "380ms" } as CSSProperties}>
+        <div className="rise-in mx-auto mt-7 max-w-2xl text-left" style={{ "--delay": "380ms" } as CSSProperties}>
           <SearchBox value={query} onChange={setQuery} />
         </div>
       </section>

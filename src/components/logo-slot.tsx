@@ -7,7 +7,7 @@ import { asset } from "@/lib/base";
  */
 export function LogoSlot({ className = "" }: { className?: string }) {
   if (site.logo) {
-    return <img src={asset(site.logo)} alt={`${site.parishName} logo`} width={112} height={112} className={`size-24 object-contain sm:size-28 ${className}`} />;
+    return <img src={asset(site.logo)} alt={`${site.parishName} logo`} width={248} height={376} fetchPriority="high" className={`h-auto w-44 sm:w-52 lg:w-56 ${className}`} />;
   }
   return (
     <div

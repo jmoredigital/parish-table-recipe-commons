@@ -16,7 +16,14 @@ export function pageHead({ title, description, path }: { title?: string; descrip
       { property: "og:type", content: path.startsWith("/recipes/") ? "article" : "website" },
       { property: "og:site_name", content: site.title },
       { name: "twitter:card", content: "summary" },
-      ...(url ? [{ property: "og:url", content: url }] : []),
+      ...(url
+        ? [
+            { property: "og:url", content: url },
+            // Link previews need a full address, so the picture is only added when the site address is known.
+            { property: "og:image", content: `${site.siteUrl}${basePath}/icon-512.png` },
+            { name: "twitter:image", content: `${site.siteUrl}${basePath}/icon-512.png` },
+          ]
+        : []),
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
   };

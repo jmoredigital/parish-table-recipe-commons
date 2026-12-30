@@ -33,6 +33,10 @@ describe("scaling", () => {
     expect(formatAmount({ quantity: 1 / 3, unit: "cup" }, 0.5, "us")).toBe("2 tbsp + 2 tsp");
     expect(formatAmount({ quantity: 1, unit: "tbsp" }, 0.5, "us")).toBe("1½ tsp");
   });
+  it("halves the amounts the owner checks by hand", () => {
+    expect(formatAmount({ quantity: 1, unit: "cup" }, 0.5, "us")).toBe("½ cup");
+    expect(ingredientLine({ quantity: 3, item: "eggs" }, 0.5, "us")).toBe("1½ eggs");
+  });
   it("doubles and triples with plural cups", () => {
     expect(formatAmount({ quantity: 0.75, unit: "cup" }, 2, "us")).toBe("1½ cups");
     expect(formatAmount({ quantity: 1.5, unit: "cup" }, 3, "us")).toBe("4½ cups");

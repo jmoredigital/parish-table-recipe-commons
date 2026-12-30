@@ -11,9 +11,10 @@ analytics or tracking, and the fonts are bundled with the site. It is hosted fre
 | --- | --- |
 | **All the recipes** | `src/data/recipes.ts` (instructions are at the top of the file) |
 | The chapters (categories) and their order | `src/data/categories.ts` |
-| Parish name, book title, welcome text, logo, copyright name | `src/config/site.ts` |
+| Parish name, full name and address, book title, welcome text, logo, copyright name | `src/config/site.ts` |
 | Recipe photos | `public/photos/` |
 | Parish logo | `public/logo.png`, shown by `logo: "logo.png"` in `src/config/site.ts` (drop in a new file and change the name to swap it) |
+| Browser-tab icon, phone home-screen icon, link-preview picture | `public/favicon.png` (32px, round), `public/apple-touch-icon.png` (180px), `public/icon-512.png` — the logo on the site's cream colour so it shows on dark tabs |
 | Colours, fonts and type sizes | `src/styles.css` |
 | GitHub Pages deployment | `.github/workflows/deploy.yml` |
 | The one place the base path is read | `base-path.ts` |
@@ -64,7 +65,7 @@ Use [Bun](https://bun.sh) or npm; the commands are the same.
 ```sh
 bun install            # or: npm install
 bun run dev            # or: npm run dev            — live preview while editing
-bun run test           # or: npm test               — unit tests
+bunx vitest run        # or: npm test               — unit tests
 bun run build:static   # or: npm run build:static   — builds the deployable folder: dist/client
 bun run preview:static # or: npm run preview:static — serves dist/client the way GitHub Pages does
 ```

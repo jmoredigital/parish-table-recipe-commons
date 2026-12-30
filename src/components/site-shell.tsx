@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Search, UsersRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { site } from "@/config/site";
+import { parishLine, site } from "@/config/site";
 import { asset } from "@/lib/base";
 import { CookbookMark } from "./cookbook-mark";
 
@@ -20,7 +20,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="safe-area-x mx-auto grid min-h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <Link to="/" className="flex min-h-12 min-w-0 items-center gap-2.5 font-display text-lg font-semibold leading-tight sm:text-xl" aria-label={`${site.title} home`}>
             {site.logo ? (
-              <img src={asset(site.logo)} alt="" aria-hidden="true" className="h-9 w-auto shrink-0" />
+              <img src={asset(site.logo)} alt="" aria-hidden="true" width={248} height={376} className="h-11 w-auto shrink-0" />
             ) : (
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <CookbookMark className="size-6" />
@@ -56,6 +56,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="safe-area-x mx-auto max-w-6xl py-8">
           <p className="font-display text-xl font-semibold">{site.title}</p>
           <p className="mt-1 text-small text-muted-foreground">Recipes shared by the women of {site.parishName}.</p>
+          <p className="mt-1 text-small text-muted-foreground">{parishLine}</p>
           <div className="mt-6 space-y-1 border-t border-border pt-5 text-small text-muted-foreground">
             <p>
               © <span suppressHydrationWarning>{year}</span> {site.copyrightName}. All rights reserved.

@@ -3,8 +3,17 @@
  * Change the words here; nothing else needs editing.
  */
 export const site = {
-  /** The parish, shown beside the logo on the cover. */
+  /** The parish, shown under the logo on the cover. */
   parishName: "Holy Trinity Parish",
+
+  /**
+   * The parish's full name and address, as confirmed by the parish. Shown quietly in the footer,
+   * as a small line under the title on the cover, and in the home page's details for search engines.
+   */
+  parishFullName: "Holy Trinity Anglican Parish",
+  address: { street: "263 Spring Street", city: "Hillsdale", state: "Michigan" },
+  /** Set to false to hide the small name-and-address line under the title on the cover. */
+  showParishLineOnCover: true,
 
   /** The book title, shown on the cover, in the header, the footer and every page title. */
   title: "Holy Trinity Parish Cookbook",
@@ -46,3 +55,6 @@ export const site = {
   /** Site credit in the footer. */
   credit: { label: "Designed by More Digital LLC", url: "https://moredigitalai.com" },
 };
+
+/** "Holy Trinity Anglican Parish · 263 Spring Street, Hillsdale, Michigan" */
+export const parishLine = `${site.parishFullName} · ${site.address.street}, ${site.address.city}, ${site.address.state}`;
