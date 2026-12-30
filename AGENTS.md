@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- **Static only.** No backend, Lovable Cloud, Supabase, auth, server functions, AI features, analytics, trackers or font CDNs. Why: the site is hosted free on GitHub Pages as plain files.
+- **Base path comes from one place.** `base-path.ts` reads `BASE_PATH` for Vite's `base`; app code uses `basePath` / `asset()` from `src/lib/base.ts` and TanStack `<Link>`. Never hard-code a leading-slash URL to a page or public file. Why: the site must work under `/<repo>/` and at a domain root.
+- **Every page is prerendered.** A new route must be added to `allPaths()` in `src/lib/cookbook.ts`; route `to` values end with a slash (`trailingSlash: "always"`). Why: deep links on GitHub Pages need a real `index.html`.
+- **Two Vite configs.** `vite.config.ts` is for the Lovable preview; `vite.static.config.ts` + `scripts/finish-static.mjs` produce the deployable `dist/client`. Keep both using `readBasePath()` and `cookbookDataCheck()`.
+- **Recipe data is the single source.** `src/data/recipes.ts` and `src/data/categories.ts` use relative imports only (they are loaded by the Vite config); `src/lib/validate-recipes.ts` must fail the build on bad data.
+- **Typography.** No uppercase, `tracking-*` or `letter-spacing` label styling anywhere; fonts are Figtree and Fraunces via `@fontsource`. Why: More Digital standard.
+- **Motion.** CSS transform/opacity only, IntersectionObserver for reveals, no animation libraries, and reduced motion must be respected.

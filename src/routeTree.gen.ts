@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as ContributorsIndexRouteImport } from './routes/contributors.index'
+import { Route as ContributorsSlugRouteImport } from './routes/contributors.$slug'
+import { Route as RecipesIdRouteImport } from './routes/recipes.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContributorsIndexRoute = ContributorsIndexRouteImport.update({
+  id: '/contributors/',
+  path: '/contributors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContributorsSlugRoute = ContributorsSlugRouteImport.update({
+  id: '/contributors/$slug',
+  path: '/contributors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecipesIdRoute = RecipesIdRouteImport.update({
+  id: '/recipes/$id',
+  path: '/recipes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/search': typeof SearchRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/contributors/$slug': typeof ContributorsSlugRoute
+  '/recipes/$id': typeof RecipesIdRoute
+  '/contributors/': typeof ContributorsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/search': typeof SearchRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/contributors/$slug': typeof ContributorsSlugRoute
+  '/recipes/$id': typeof RecipesIdRoute
+  '/contributors': typeof ContributorsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/search': typeof SearchRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/contributors/$slug': typeof ContributorsSlugRoute
+  '/recipes/$id': typeof RecipesIdRoute
+  '/contributors/': typeof ContributorsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/search'
+    | '/category/$slug'
+    | '/contributors/$slug'
+    | '/recipes/$id'
+    | '/contributors/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/search'
+    | '/category/$slug'
+    | '/contributors/$slug'
+    | '/recipes/$id'
+    | '/contributors'
+  id:
+    | '__root__'
+    | '/'
+    | '/search'
+    | '/category/$slug'
+    | '/contributors/$slug'
+    | '/recipes/$id'
+    | '/contributors/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SearchRoute: typeof SearchRoute
+  CategorySlugRoute: typeof CategorySlugRoute
+  ContributorsSlugRoute: typeof ContributorsSlugRoute
+  RecipesIdRoute: typeof RecipesIdRoute
+  ContributorsIndexRoute: typeof ContributorsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contributors/': {
+      id: '/contributors/'
+      path: '/contributors'
+      fullPath: '/contributors/'
+      preLoaderRoute: typeof ContributorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contributors/$slug': {
+      id: '/contributors/$slug'
+      path: '/contributors/$slug'
+      fullPath: '/contributors/$slug'
+      preLoaderRoute: typeof ContributorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recipes/$id': {
+      id: '/recipes/$id'
+      path: '/recipes/$id'
+      fullPath: '/recipes/$id'
+      preLoaderRoute: typeof RecipesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SearchRoute: SearchRoute,
+  CategorySlugRoute: CategorySlugRoute,
+  ContributorsSlugRoute: ContributorsSlugRoute,
+  RecipesIdRoute: RecipesIdRoute,
+  ContributorsIndexRoute: ContributorsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
