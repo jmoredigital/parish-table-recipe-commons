@@ -57,7 +57,7 @@ if (noindex) {
 } else {
   const today = new Date().toISOString().slice(0, 10);
   const urls = pages
-    .filter((p) => !/<meta[^>]+name="robots"[^>]+noindex/i.test(p.html))
+    .filter((p) => p.path !== "not-found/" && !/<meta[^>]+name="robots"[^>]+noindex/i.test(p.html))
     .map((p) => `  <url><loc>${origin}${base}${p.path}</loc><lastmod>${today}</lastmod></url>`);
   writeFileSync(
     join(out, "sitemap.xml"),
@@ -69,3 +69,10 @@ if (noindex) {
 writeFileSync(join(out, "robots.txt"), `${robots.join("\n")}\n`);
 
 console.log(`[build:static] Ready: dist/client (${pages.length} pages, base path "${base}"). Preview it with: bun run preview:static`);
+
+// Unknown addresses load the real prerendered not-found page, avoiding a mismatched hydration
+// between the SPA shell (built at home) and a missing route. Known recipe/category links stay intact.
+const fallbackFile = join(out, "404.html");
+const known = pages.map(p => base + p.path);
+const guard = `<script>if(!${JSON.stringify(known)}.includes(location.pathname.replace(/\\/?$/, '/')))location.replace(${JSON.stringify(base + "not-found/")});</script>`;
+writeFileSync(fallbackFile, readFileSync(fallbackFile, "utf8").replace("<head>", "<head>" + guard));

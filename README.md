@@ -81,7 +81,7 @@ bun run preview:static   # then open http://localhost:4173/holy-trinity-cookbook
 ## How the static build works
 
 - `vite.static.config.ts` prerenders every page (home, search, each category, the contributor index, each contributor, each recipe) to its own `index.html`, so deep links and refreshes work on GitHub Pages.
-- `404.html` is the app shell. GitHub Pages serves it for any address without its own file, and the site then shows the right page or the not-found page.
+- `404.html` is the app shell. GitHub Pages serves it for any address without its own file, and the site then shows the right page. Unknown addresses redirect to the prerendered not-found page.
 - `scripts/finish-static.mjs` adds `.nojekyll`, `robots.txt` and `sitemap.xml` (built from the pages that were prerendered), and fails the build if any link ignores the base path.
 - Search engines only read `robots.txt` at the root of a domain, so under `github.io/<repo>/` it takes effect once a custom domain is used. To ask search engines not to list the site at all, set `noindex: true` in `src/config/site.ts`.
 

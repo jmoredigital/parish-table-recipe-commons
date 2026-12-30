@@ -279,7 +279,10 @@ export function scaleYield(text: string, factor: number): string {
   const shown = m[4]
     ? formatFraction(+m[4] * factor)
     : `${formatFraction(+m[1]! * factor)}${m[2]}${formatFraction(+m[3]! * factor)}`;
-  return text.slice(0, m.index) + shown + text.slice(m.index + m[0].length);
+  let tail = text.slice(m.index + m[0].length);
+  const count = +(m[4] ?? m[1] ?? 0) * factor;
+  if (count > 1 && /^ loaf\b/i.test(tail)) tail = tail.replace(/^ loaf\b/i, " loaves");
+  return text.slice(0, m.index) + shown + tail;
 }
 
 /** Servings at a recipe size: 6 at ½× -> "3", 6 at 1½ -> "9". */

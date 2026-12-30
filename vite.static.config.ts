@@ -21,9 +21,13 @@ export default defineConfig({
     tailwindcss(),
     tanstackStart({
       server: { entry: "server" },
-      pages: allPaths().map((path) => ({ path })),
+      pages: allPaths().map((path) => {
+        if (allPaths().length > 10000) throw new Error("The cookbook is too large to prerender: maximum 10,000 pages.");
+        return { path: readBasePath().replace(/\/$/, "") + path };
+      }),
       prerender: {
         enabled: true,
+        autoStaticPathsDiscovery: false,
         // Every page is listed in `pages` above (src/lib/cookbook.ts → allPaths), so no crawling is needed.
         crawlLinks: false,
         // /recipes/banana-bread -> recipes/banana-bread/index.html, served at /recipes/banana-bread/
@@ -32,7 +36,7 @@ export default defineConfig({
       },
       // The app shell, written as 404.html: GitHub Pages serves it for any address without its own file,
       // and the router then shows the right page (or the not-found page).
-      spa: { enabled: true, prerender: { outputPath: "/404.html" } },
+      spa: { enabled: true, maskPath: "/search?__shell=true", prerender: { outputPath: "/404.html" } },
     }),
     viteReact(),
   ],

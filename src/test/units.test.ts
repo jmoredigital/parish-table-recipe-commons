@@ -69,7 +69,7 @@ describe("scaling", () => {
     expect(scaleServings(6, 0.5)).toBe("3");
     expect(scaleServings(8, 3)).toBe("24");
     expect(scaleYield("48 cookies", 0.5)).toBe("24 cookies");
-    expect(scaleYield("1 loaf", 2)).toBe("2 loaf");
+    expect(scaleYield("1 loaf", 2)).toBe("2 loaves");
     expect(scaleYield("2 to 3 dozen", 2)).toBe("4 to 6 dozen");
     expect(scaleYield("One 9-inch pie", 1)).toBe("One 9-inch pie");
     expect(scaleYield("A big pot", 2)).toBe("A big pot");

@@ -46,7 +46,7 @@ jobs:
         run: bun install --frozen-lockfile
 
       - name: Run the tests
-        run: bun run test
+        run: bun run test -- --maxWorkers=2
 
       - name: Build the static site
         run: bun run build:static

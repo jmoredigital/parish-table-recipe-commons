@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import type { Ingredient } from "@/data/types";
-import { formatAmount, type UnitSystem } from "@/lib/units";
+import { ingredientLine, formatAmount, type UnitSystem } from "@/lib/units";
 
 /** Tappable ingredient lines with check-off. Used on the recipe page and in cook mode's drawer. */
 export function IngredientList({
@@ -40,6 +40,7 @@ export function IngredientList({
                   <button
                     type="button"
                     role="checkbox"
+                    aria-label={ingredientLine(ingredient, factor, units)}
                     aria-checked={on}
                     onClick={() => onToggle(index)}
                     className={`flex min-h-12 w-full items-start gap-3 rounded-xl px-2 py-3 text-left transition-opacity hover:bg-surface-soft active:bg-surface-soft print:min-h-0 print:px-0 print:py-1 print:opacity-100 ${large ? "text-lg" : ""} ${on ? "opacity-50" : ""}`}
@@ -50,9 +51,9 @@ export function IngredientList({
                     >
                       {on && <Check className="size-4 print:hidden" strokeWidth={3} />}
                     </span>
-                    <span className={`min-w-0 ${on ? "line-through print:no-underline" : ""}`}>
+                    <span className={`min-w-0 ${on ? "line-through print:[text-decoration:none]" : ""}`}>
                       {amount && <strong className="mr-2 font-semibold">{amount}</strong>}
-                      <span className="text-muted-foreground print:text-black">
+                      <span className="text-muted-foreground print:text-foreground">
                         {ingredient.item}
                         {ingredient.note ? `, ${ingredient.note}` : ""}
                       </span>

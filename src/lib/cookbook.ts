@@ -66,6 +66,7 @@ export function allPaths(): string[] {
   return [
     "/",
     "/search",
+    "/not-found",
     "/contributors",
     ...categories.map((c) => `/category/${c.slug}`),
     ...contributors().map((c) => `/contributors/${c.slug}`),

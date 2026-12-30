@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  ClientOnly,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -8,19 +9,23 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { EmptyState } from "../components/page-header";
 import { SiteShell } from "../components/site-shell";
 import { site } from "../config/site";
 import { asset } from "../lib/base";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+
 
 const buttonClass =
   "inline-flex min-h-12 items-center justify-center rounded-xl bg-primary px-5 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5";
 
 function NotFoundComponent() {
+  return <ClientOnly><NotFoundContent /></ClientOnly>;
+}
+
+function NotFoundContent() {
   return (
     <div className="mx-auto max-w-xl py-6">
       <h1 className="text-h1 mb-4">We couldn’t find that page</h1>
@@ -45,9 +50,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+
 
   return (
     <div className="mx-auto max-w-xl py-6">
