@@ -1,4 +1,4 @@
-/** The cookbook mark: an open book with a wooden spoon. Drawn in the current text colour. Also used for public/favicon.svg. */
+/** The cookbook mark: an open book with a wooden spoon. Drawn in the current text colour. */
 export function CookbookMark({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false" fill="none">

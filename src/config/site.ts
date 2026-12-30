@@ -22,7 +22,7 @@ export const site = {
    * The parish logo. Drop the file into the `public` folder as logo.svg or logo.png, then put its
    * file name here: "logo.svg". While this is null the cover shows a slot that says "Parish logo goes here".
    */
-  logo: null as string | null,
+  logo: "logo.png" as string | null,
 
   /** One line for search engines and link previews. */
   description:

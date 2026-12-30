@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Search, UsersRound } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { site } from "@/config/site";
+import { asset } from "@/lib/base";
 import { CookbookMark } from "./cookbook-mark";
 
 /** The current year, worked out when the page is built and again in the browser, so it rolls over on January 1. */
@@ -18,9 +19,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur-md print:hidden">
         <div className="safe-area-x mx-auto grid min-h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <Link to="/" className="flex min-h-12 min-w-0 items-center gap-2.5 font-display text-lg font-semibold leading-tight sm:text-xl" aria-label={`${site.title} home`}>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <CookbookMark className="size-6" />
-            </span>
+            {site.logo ? (
+              <img src={asset(site.logo)} alt="" aria-hidden="true" className="h-9 w-auto shrink-0" />
+            ) : (
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <CookbookMark className="size-6" />
+              </span>
+            )}
             <span className="min-w-0">{site.title}</span>
           </Link>
           <nav aria-label="Main" className="flex shrink-0 items-center gap-1 sm:gap-2">

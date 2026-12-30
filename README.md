@@ -13,7 +13,7 @@ analytics or tracking, and the fonts are bundled with the site. It is hosted fre
 | The chapters (categories) and their order | `src/data/categories.ts` |
 | Parish name, book title, welcome text, logo, copyright name | `src/config/site.ts` |
 | Recipe photos | `public/photos/` |
-| Parish logo | `public/logo.svg` or `public/logo.png`, then set `logo: "logo.svg"` in `src/config/site.ts` |
+| Parish logo | `public/logo.png`, shown by `logo: "logo.png"` in `src/config/site.ts` (drop in a new file and change the name to swap it) |
 | Colours, fonts and type sizes | `src/styles.css` |
 | GitHub Pages deployment | `.github/workflows/deploy.yml` |
 | The one place the base path is read | `base-path.ts` |

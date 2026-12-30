@@ -11,7 +11,7 @@ if (!existsSync(join(root, "index.html"))) {
   console.error("Run `bun run build:static` first.");
   process.exit(1);
 }
-const icon = readFileSync(join(root, "index.html"), "utf8").match(/<link[^>]+href="([^"]*)favicon\.svg"/);
+const icon = readFileSync(join(root, "index.html"), "utf8").match(/<link[^>]+href="([^"]*)favicon\.(?:svg|png)"/);
 const base = icon?.[1] || "/";
 const port = Number(process.env.PORT || 4173);
 const TYPES = {
