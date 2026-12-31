@@ -63,7 +63,7 @@ describe("the parish's recipes", () => {
     expect(roast.ingredients.filter((i) => i.quantity != null)).toEqual([{ quantity: 0.25, unit: "cup", item: "water", note: "about" }]);
     expect(roast.ingredients.filter((i) => i.group === "For serving").map((i) => i.item)).toEqual(["fresh lemon", "more salt and pepper", "olive oil"]);
     expect(roast.source).toEqual({ name: "Where Cooking Begins, pp. 70–71", adapted: true });
-    expect(roast.photo).toBe("photos/slow-roasting-from-start-to-finish-dish.jpg");
+    expect(roast.photo).toBe("photos/slow-roast.jpg");
     expect(roast.steps).toHaveLength(5);
     expect(roast.steps.map((s) => convertTemperatures(s, "us"))).toEqual(roast.steps);
     const metric = roast.steps.map((s) => convertTemperatures(s, "metric"));

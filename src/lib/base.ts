@@ -9,7 +9,7 @@ export const basePath = BASE.replace(/\/+$/, "");
  * Bump this whenever a file in `public` changes (a new logo, a new photo) so browsers
  * that kept the old copy fetch the new one instead of showing the stale file.
  */
-const ASSET_VERSION = "4";
+const ASSET_VERSION = "5";
 
-/** Address of a file in the public folder: asset("photos/pie.jpg") -> "/holy-trinity-cookbook/photos/pie.jpg?v=4". */
+/** Address of a file in the public folder: asset("photos/pie.jpg") -> "/holy-trinity-cookbook/photos/pie.jpg?v=5". */
 export const asset = (path: string) => `${basePath}/${path.replace(/^\/+/, "")}?v=${ASSET_VERSION}`;

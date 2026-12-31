@@ -1004,6 +1004,6 @@ export const recipes: Recipe<CategoryName>[] = [
       "Serve with lots of fresh lemon juice squeezed over, more salt and pepper for seasoning, and a drizzle of olive oil, unless there are plenty of pan juices lying about, in which case spoon those over.",
     ],
     source: { name: "Where Cooking Begins, pp. 70–71", adapted: true },
-    photo: "photos/slow-roasting-from-start-to-finish-dish.jpg",
+    photo: "photos/slow-roast.jpg",
   },
 ];
