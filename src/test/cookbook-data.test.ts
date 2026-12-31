@@ -32,8 +32,22 @@ describe("the parish's recipes", () => {
     expect(titles(recipesIn("Desserts"))).toEqual(["Vanilla Sauce for Bread Pudding"]);
     expect(recipesIn("Main Dishes")).toHaveLength(25);
   });
-  it("credits Lilli More with 29 recipes and Leonor Crippen with 1", () => {
-    expect(contributors().map((c) => [c.name, c.recipes.length])).toEqual([["Leonor Crippen", 1], ["Lilli More", 29]]);
+  it("credits Lilli More with 23 recipes, Carmel Richardson with 6 and Leonor Crippen with 1", () => {
+    expect(contributors().map((c) => [c.name, c.recipes.length])).toEqual([
+      ["Carmel Richardson", 6],
+      ["Leonor Crippen", 1],
+      ["Lilli More", 23],
+    ]);
+  });
+  it("credits exactly the six requested recipes to Carmel Richardson", () => {
+    expect(titles(recipes.filter((r) => r.contributor === "Carmel Richardson"))).toEqual([
+      "Vanilla Sauce for Bread Pudding",
+      "Turkey Bolognese with Sneaky Veggies",
+      "Lemony Chicken Thighs and Rice",
+      "Coconut Curry Chicken Meatball Soup with Rice",
+      "French Style Braised Short Ribs",
+      "Lemongrass Chicken with Rice and Zucchini",
+    ]);
   });
   it("uses the confirmed spelling in the recipe credit and notes", () => {
     const shrimp = recipes.find((r) => r.id === "savannah-shrimp-grits")!;
@@ -75,6 +89,8 @@ describe("the parish's recipes", () => {
   it("prerenders canonical and legacy contributor addresses", () => {
     expect(allPaths()).toContain("/contributors/lilli-more");
     expect(allPaths()).toContain("/contributor/lilli-more");
+    expect(allPaths()).toContain("/contributors/carmel-richardson");
+    expect(allPaths()).toContain("/contributor/carmel-richardson");
     expect(allPaths()).toContain("/contributors/leonor-crippen");
     expect(allPaths()).toContain("/contributor/leonor-crippen");
     expect(allPaths()).toContain("/contributors/leonor-lee");
@@ -87,7 +103,17 @@ describe("search over the real recipes", () => {
   it("finds a recipe by its contributor's name", () => {
     expect(found("Leonor")).toEqual(["Savannah Shrimp & Grits"]);
     expect(found("Crippen")).toEqual(["Savannah Shrimp & Grits"]);
-    expect(found("Lilli")).toHaveLength(29);
+    expect(found("Lilli")).toHaveLength(23);
+    expect(found("Carmel")).toHaveLength(6);
+    expect(found("Carmel")).toEqual(expect.arrayContaining([
+      "Lemongrass Chicken with Rice and Zucchini",
+      "French Style Braised Short Ribs",
+      "Coconut Curry Chicken Meatball Soup with Rice",
+      "Lemony Chicken Thighs and Rice",
+      "Vanilla Sauce for Bread Pudding",
+      "Turkey Bolognese with Sneaky Veggies",
+    ]));
+    expect(found("Richardson")).toEqual(found("Carmel"));
     expect(found("lilli more")).not.toContain("Savannah Shrimp & Grits");
   });
   it("finds a recipe by its title, with or without the apostrophe", () => {

@@ -792,7 +792,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "vanilla-sauce-for-bread-pudding",
     title: "Vanilla Sauce for Bread Pudding",
-    contributor: "Lilli More",
+    contributor: "Carmel Richardson",
     category: "Desserts",
     ingredients: [
       { quantity: 0.5, unit: "cup", item: "milk" },
@@ -818,7 +818,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "turkey-bolognese-with-sneaky-veggies",
     title: "Turkey Bolognese with Sneaky Veggies",
-    contributor: "Lilli More",
+    contributor: "Carmel Richardson",
     category: "Main Dishes",
     servings: [8, 10],
     timeNote: "Cook time: about 1½ to 2 hours for the sauce",
@@ -856,7 +856,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "lemony-chicken-thighs-and-rice",
     title: "Lemony Chicken Thighs and Rice",
-    contributor: "Lilli More",
+    contributor: "Carmel Richardson",
     category: "Main Dishes",
     servings: 4,
     prepMinutes: 15,
@@ -892,7 +892,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "coconut-curry-chicken-meatball-soup-with-rice",
     title: "Coconut Curry Chicken Meatball Soup with Rice",
-    contributor: "Lilli More",
+    contributor: "Carmel Richardson",
     category: "Soups & Salads",
     servings: 4,
     prepMinutes: 15,
@@ -929,7 +929,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "french-style-braised-short-ribs",
     title: "French Style Braised Short Ribs",
-    contributor: "Lilli More",
+    contributor: "Carmel Richardson",
     category: "Main Dishes",
     description: "French style slow braised short ribs in a tasty sauce! Pure comfort food!",
     servings: 6,
@@ -975,7 +975,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "lemongrass-chicken-with-rice-and-zucchini",
     title: "Lemongrass Chicken with Rice and Zucchini",
-    contributor: "Lilli More",
+    contributor: "Carmel Richardson",
     category: "Main Dishes",
     servings: [4, 6],
     prepMinutes: 15,

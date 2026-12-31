@@ -14,5 +14,6 @@
 - [x] Real recipes in (30), samples removed, photos wired, source credits, Community link, /contributor/<slug>/ alias, search by recipe or contributor, README sample note replaced
 
 - [x] Contributor corrected to Leonor Crippen; both old leonor-lee addresses are prerendered redirects to the canonical page
+- [x] Contributor credits updated: Lilli More 23, Carmel Richardson 6, Leonor Crippen 1; Carmel's /contributor/ alias is prerendered
 
 Content still needed from the parish (not a software task): Lilli's welcome words and a larger or vector copy of the logo if one exists.

@@ -36,7 +36,8 @@ Keep photos under 500 KB (about 1600px wide). A file in `public/photos/` that no
 After adding or replacing a file in `public`, raise `ASSET_VERSION` in `src/lib/base.ts` by one.
 
 Each contributor has a page at `/contributors/<name>/` (also reachable at `/contributor/<name>/`), listed under
-"Community" in the header.
+"Community" in the header. The current 30 recipes are credited to **Lilli More (23)**, **Carmel Richardson (6)**
+and **Leonor Crippen (1)**.
 
 **The build checks the data.** If an id is used twice, a category or unit is misspelled, or a step is empty,
 the build stops with a message naming the recipe to fix, and the live site stays as it was.
