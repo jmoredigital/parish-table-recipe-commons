@@ -13,6 +13,7 @@ import {
   SETTLE_MS,
   ZOOM_AT,
   ZOOM_MS,
+  claimIntro,
   riffleSchedule,
 } from "@/lib/book-intro";
 
@@ -20,9 +21,9 @@ import {
  * The opening of the home page: a closed cookbook opens, riffles through about fifty pages, and its
  * last page lifts off and zooms up to become the real hero. Four seconds in all (src/lib/book-intro.ts).
  *
- * It plays every time home is shown: on a full page load INTRO_HEAD_SCRIPT adds the class "intro-on"
- * to <html> before the first paint; on arriving from another page of the app this component adds it
- * before the page is painted. Never under reduced motion. Without that class nothing here is visible,
+ * It plays only on a fresh load or reload of the home page: INTRO_HEAD_SCRIPT adds the class "intro-on"
+ * to <html> before the first paint. Arriving at home from inside the app (logo, links, back and forward)
+ * never plays it; the hero is simply there. Never under reduced motion. Without that class nothing here is visible,
  * so the prerendered page, no-script visitors and screen readers get the normal page.
  */
 
@@ -115,19 +116,17 @@ export function BookIntro({ onDone }: { onDone: (skipped: boolean) => void }) {
     const html = document.documentElement;
     const el = root.current;
     const w = window as IntroWindow;
-    // A full load of home: the head script has already decided. Arriving from inside the app: decide here, before paint.
-    const booted = w.__htpIntroBoot === true;
-    w.__htpIntroBoot = false;
+    // A fresh load of home: the head script has already decided. Arriving from inside the app: never, and the
+    // page is told before it is painted, so the hero shows plainly with nothing hidden or animated in.
+    const booted = claimIntro(w);
     window.clearTimeout(w.__htpIntroTimer);
-    const play = booted
-      ? html.classList.contains("intro-on")
-      : !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const play = booted && html.classList.contains("intro-on");
     if (!el || !play) {
       html.classList.remove("intro-on", "intro-zoom", "intro-out");
+      if (!booted) done.current(true);
       setGone(true);
       return;
     }
-    html.classList.add("intro-on");
 
     const q = <T extends HTMLElement>(sel: string) => el.querySelector<T>(sel);
     const page = q("[data-bi-page]");

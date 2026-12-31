@@ -77,8 +77,8 @@ export interface Recipe<Category extends string = string> {
   ingredients: Ingredient[];
   steps: string[];
   notes?: string;
-  /** Credit for where the recipe came from, shown as "Recipe from <name>". With `url` the name is a link. */
-  source?: { name: string; url?: string };
+  /** Credit for where the recipe came from, shown as "Recipe from <name>" ("Adapted from <name>" with `adapted: true`). With `url` the name is a link. */
+  source?: { name: string; url?: string; adapted?: boolean };
   /** A file in public/photos, written as "photos/apple-pie.jpg", or null for no photo. */
   photo?: string | null;
   tags?: string[];

@@ -107,7 +107,7 @@ function RecipeDetail({ recipe }: { recipe: CookbookRecipe }) {
         </p>
         {recipe.source && (
           <p className="mt-1 text-small text-muted-foreground">
-            Recipe from{" "}
+            {recipe.source.adapted ? "Adapted from" : "Recipe from"}{" "}
             {recipe.source.url ? (
               <a href={recipe.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-primary underline underline-offset-4 hover:text-primary-hover print:min-h-0">
                 {recipe.source.name}

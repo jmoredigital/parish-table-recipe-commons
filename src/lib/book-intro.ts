@@ -58,8 +58,25 @@ export function riffleSchedule(): Flip[] {
 }
 
 /**
- * Runs in the home page's <head> before anything is painted, on every full load of home:
- * shows the book unless the visitor prefers reduced motion, and lets go after FAILSAFE_MS no matter what.
- * (Arriving at home from inside the app is handled by the intro itself; then this does nothing.)
+ * Runs in the home page's <head> before anything is painted, only on a real document load (or reload) of home:
+ * arms the intro, shows the book unless the visitor prefers reduced motion, and lets go after FAILSAFE_MS no matter what.
+ * Arriving at home from inside the app never arms it (the document is no longer loading), so the book does not play.
  */
 export const INTRO_HEAD_SCRIPT = `(function(){try{var w=window,d=document,h=d.documentElement;if(d.readyState!=="loading")return;w.__htpIntroBoot=true;if(w.matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("intro-on");w.__htpIntroTimer=setTimeout(function(){h.classList.remove("intro-on","intro-zoom","intro-out")},${FAILSAFE_MS})}catch(e){}})()`;
+
+type IntroWindow = { __htpIntroBoot?: boolean };
+
+/** Kept in memory only, so it lasts exactly as long as this page load: a reload starts again, a link inside the app does not. */
+let introClaimed = false;
+
+/**
+ * Asked by the home page each time it is shown. True once per page load, and only when that load was of
+ * the home page itself (INTRO_HEAD_SCRIPT armed it). Every later visit to home inside the app (logo, links,
+ * back and forward), and any visit to home after landing on another page first, gets false.
+ */
+export function claimIntro(w: IntroWindow): boolean {
+  const armed = !introClaimed && w.__htpIntroBoot === true;
+  introClaimed = true;
+  w.__htpIntroBoot = false;
+  return armed;
+}

@@ -31,12 +31,12 @@ analytics or tracking, and the fonts are bundled with the site. It is hosted fre
 
 Servings and times are optional: leave them out when the contributor did not give them and the page simply
 does not show them. `servings` may be a range (`[4, 6]`). To credit where a recipe came from, add
-`source: { name: "Pinch of Yum", url: "https://..." }` (the `url` is optional); it shows as "Recipe from Pinch of Yum".
+`source: { name: "Pinch of Yum", url: "https://..." }` (the `url` is optional); it shows as "Recipe from Pinch of Yum" (add `adapted: true` for "Adapted from …").
 Keep photos under 500 KB (about 1600px wide). A file in `public/photos/` that no recipe uses is left out of the built site.
 After adding or replacing a file in `public`, raise `ASSET_VERSION` in `src/lib/base.ts` by one.
 
 Each contributor has a page at `/contributors/<name>/` (also reachable at `/contributor/<name>/`), listed under
-"Community" in the header. The current 30 recipes are credited to **Lilli More (23)**, **Carmel Richardson (6)**
+"Community" in the header. The current 30 recipes (Main Dishes 26, Soups & Salads 4) are credited to **Lilli More (23)**, **Carmel Richardson (6)**
 and **Leonor Crippen (1)**.
 
 **The build checks the data.** If an id is used twice, a category or unit is misspelled, or a step is empty,

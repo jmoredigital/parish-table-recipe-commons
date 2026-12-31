@@ -77,6 +77,7 @@ export function validateRecipes(recipes: readonly unknown[], categoryNames: read
       else if (src["url"] != null && !(isText(src["url"]) && /^https:\/\/[^\s/]+\.[^\s]+$/.test(src["url"]))) {
         say(`source url "${String(src["url"])}" must be a full https:// address.`);
       }
+      if (src["adapted"] != null && typeof src["adapted"] !== "boolean") say("source adapted must be true or false, or left out.");
     }
     for (const key of ["description", "notes", "timeNote", "yield"] as const) {
       if (r[key] != null && !isText(r[key])) say(`${key} must be words, or left out.`);

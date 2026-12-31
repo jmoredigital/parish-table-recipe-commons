@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  claimIntro,
   FAILSAFE_MS,
   INTRO_HEAD_SCRIPT,
   LEAVES,
@@ -36,18 +37,21 @@ describe("opening book: when it plays", () => {
     vi.useRealTimers();
   });
 
-  it("plays every time the home page loads, not once per session", () => {
+  it("is armed by every fresh load or reload of the home page, not once per session", () => {
     expect(run()).toBe(true);
     document.documentElement.className = "";
     expect(run()).toBe(true);
+    expect(INTRO_HEAD_SCRIPT).not.toMatch(/sessionStorage|localStorage/);
   });
 
   it("never plays when the visitor prefers reduced motion", () => {
     expect(run({ reducedMotion: true })).toBe(false);
   });
 
-  it("leaves in-app arrivals at home to the intro itself", () => {
+  it("is not armed when home is reached from inside the app", () => {
+    delete (window as { __htpIntroBoot?: boolean }).__htpIntroBoot;
     expect(run({ loading: false })).toBe(false);
+    expect((window as { __htpIntroBoot?: boolean }).__htpIntroBoot).toBeUndefined();
   });
 
   it("lets go of the page after 6 seconds no matter what", () => {
@@ -90,5 +94,35 @@ describe("opening book: timeline", () => {
     for (let i = 0; i < 49; i++) expect(at(i + 1) + dur(i + 1)).toBeGreaterThan(at(i) + dur(i));
     for (let i = 0; i + LEAVES < 50; i++)
       expect(at(i + LEAVES - 1)).toBeGreaterThanOrEqual(at(i) + dur(i));
+  });
+});
+
+describe("opening book: once per page load", () => {
+  /** A new page load: the module's memory starts empty, as it does after a reload. */
+  const freshLoad = async () => {
+    vi.resetModules();
+    return (await import("../lib/book-intro")).claimIntro;
+  };
+
+  it("plays on a fresh load of home, then never again on returning to home inside the app", async () => {
+    const claim = await freshLoad();
+    const w = { __htpIntroBoot: true };
+    expect(claim(w)).toBe(true);
+    expect(claim(w)).toBe(false);
+    expect(claim(w)).toBe(false);
+  });
+
+  it("does not play when the first page loaded was not home, even if home is opened later", async () => {
+    const claim = await freshLoad();
+    const w: { __htpIntroBoot?: boolean } = {};
+    expect(claim(w)).toBe(false);
+    w.__htpIntroBoot = true;
+    expect(claim(w)).toBe(false);
+  });
+
+  it("plays again after a reload, because nothing is kept between page loads", async () => {
+    expect((await freshLoad())({ __htpIntroBoot: true })).toBe(true);
+    expect((await freshLoad())({ __htpIntroBoot: true })).toBe(true);
+    expect(typeof claimIntro).toBe("function");
   });
 });
