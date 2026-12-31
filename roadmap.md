@@ -13,4 +13,6 @@
 
 - [x] Real recipes in (30), samples removed, photos wired, source credits, Community link, /contributor/<slug>/ alias, search by recipe or contributor, README sample note replaced
 
-Content still needed from the parish (not a software task): Lilli's welcome words, confirmation of Leonor's printed name (Lee or Ceppen), and a larger or vector copy of the logo if one exists.
+- [x] Contributor corrected to Leonor Crippen; both old leonor-lee addresses are prerendered redirects to the canonical page
+
+Content still needed from the parish (not a software task): Lilli's welcome words and a larger or vector copy of the logo if one exists.

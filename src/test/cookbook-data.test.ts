@@ -32,8 +32,13 @@ describe("the parish's recipes", () => {
     expect(titles(recipesIn("Desserts"))).toEqual(["Vanilla Sauce for Bread Pudding"]);
     expect(recipesIn("Main Dishes")).toHaveLength(25);
   });
-  it("credits Lilli More with 29 recipes and Leonor Lee with 1", () => {
-    expect(contributors().map((c) => [c.name, c.recipes.length])).toEqual([["Leonor Lee", 1], ["Lilli More", 29]]);
+  it("credits Lilli More with 29 recipes and Leonor Crippen with 1", () => {
+    expect(contributors().map((c) => [c.name, c.recipes.length])).toEqual([["Leonor Crippen", 1], ["Lilli More", 29]]);
+  });
+  it("uses the confirmed spelling in the recipe credit and notes", () => {
+    const shrimp = recipes.find((r) => r.id === "savannah-shrimp-grits")!;
+    expect(shrimp.contributor).toBe("Leonor Crippen");
+    expect(shrimp.notes).toContain("adapted by Leonor Crippen");
   });
   it("points every photo at a file that exists, and never at one over 500 KB or the skipped one", () => {
     const withPhoto = recipes.filter((r) => r.photo);
@@ -67,9 +72,12 @@ describe("the parish's recipes", () => {
     expect(formatAmount({ quantity: [0.5, 1], unit: "tsp" }, 1, "us")).toBe("½–1 tsp");
     expect(formatAmount({}, 2, "us")).toBe("");
   });
-  it("prerenders both contributor addresses", () => {
+  it("prerenders canonical and legacy contributor addresses", () => {
     expect(allPaths()).toContain("/contributors/lilli-more");
     expect(allPaths()).toContain("/contributor/lilli-more");
+    expect(allPaths()).toContain("/contributors/leonor-crippen");
+    expect(allPaths()).toContain("/contributor/leonor-crippen");
+    expect(allPaths()).toContain("/contributors/leonor-lee");
     expect(allPaths()).toContain("/contributor/leonor-lee");
   });
 });
@@ -78,6 +86,7 @@ describe("search over the real recipes", () => {
   const found = (q: string) => titles(searchRecipes(allRecipes, q));
   it("finds a recipe by its contributor's name", () => {
     expect(found("Leonor")).toEqual(["Savannah Shrimp & Grits"]);
+    expect(found("Crippen")).toEqual(["Savannah Shrimp & Grits"]);
     expect(found("Lilli")).toHaveLength(29);
     expect(found("lilli more")).not.toContain("Savannah Shrimp & Grits");
   });

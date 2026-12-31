@@ -14,8 +14,10 @@ import { Route as NotFoundRouteImport } from './routes/not-found'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as ContributorSlugRouteImport } from './routes/contributor.$slug'
+import { Route as ContributorLeonorLeeRouteImport } from './routes/contributor.leonor-lee'
 import { Route as ContributorsIndexRouteImport } from './routes/contributors.index'
 import { Route as ContributorsSlugRouteImport } from './routes/contributors.$slug'
+import { Route as ContributorsLeonorLeeRouteImport } from './routes/contributors.leonor-lee'
 import { Route as RecipesIdRouteImport } from './routes/recipes.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +45,11 @@ const ContributorSlugRoute = ContributorSlugRouteImport.update({
   path: '/contributor/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContributorLeonorLeeRoute = ContributorLeonorLeeRouteImport.update({
+  id: '/contributor/leonor-lee',
+  path: '/contributor/leonor-lee',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContributorsIndexRoute = ContributorsIndexRouteImport.update({
   id: '/contributors/',
   path: '/contributors/',
@@ -51,6 +58,11 @@ const ContributorsIndexRoute = ContributorsIndexRouteImport.update({
 const ContributorsSlugRoute = ContributorsSlugRouteImport.update({
   id: '/contributors/$slug',
   path: '/contributors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContributorsLeonorLeeRoute = ContributorsLeonorLeeRouteImport.update({
+  id: '/contributors/leonor-lee',
+  path: '/contributors/leonor-lee',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecipesIdRoute = RecipesIdRouteImport.update({
@@ -65,7 +77,9 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
   '/contributor/$slug': typeof ContributorSlugRoute
+  '/contributor/leonor-lee': typeof ContributorLeonorLeeRoute
   '/contributors/$slug': typeof ContributorsSlugRoute
+  '/contributors/leonor-lee': typeof ContributorsLeonorLeeRoute
   '/recipes/$id': typeof RecipesIdRoute
   '/contributors/': typeof ContributorsIndexRoute
 }
@@ -75,7 +89,9 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
   '/contributor/$slug': typeof ContributorSlugRoute
+  '/contributor/leonor-lee': typeof ContributorLeonorLeeRoute
   '/contributors/$slug': typeof ContributorsSlugRoute
+  '/contributors/leonor-lee': typeof ContributorsLeonorLeeRoute
   '/recipes/$id': typeof RecipesIdRoute
   '/contributors': typeof ContributorsIndexRoute
 }
@@ -86,7 +102,9 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/category/$slug': typeof CategorySlugRoute
   '/contributor/$slug': typeof ContributorSlugRoute
+  '/contributor/leonor-lee': typeof ContributorLeonorLeeRoute
   '/contributors/$slug': typeof ContributorsSlugRoute
+  '/contributors/leonor-lee': typeof ContributorsLeonorLeeRoute
   '/recipes/$id': typeof RecipesIdRoute
   '/contributors/': typeof ContributorsIndexRoute
 }
@@ -98,7 +116,9 @@ export interface FileRouteTypes {
     | '/search'
     | '/category/$slug'
     | '/contributor/$slug'
+    | '/contributor/leonor-lee'
     | '/contributors/$slug'
+    | '/contributors/leonor-lee'
     | '/recipes/$id'
     | '/contributors/'
   fileRoutesByTo: FileRoutesByTo
@@ -108,7 +128,9 @@ export interface FileRouteTypes {
     | '/search'
     | '/category/$slug'
     | '/contributor/$slug'
+    | '/contributor/leonor-lee'
     | '/contributors/$slug'
+    | '/contributors/leonor-lee'
     | '/recipes/$id'
     | '/contributors'
   id:
@@ -118,7 +140,9 @@ export interface FileRouteTypes {
     | '/search'
     | '/category/$slug'
     | '/contributor/$slug'
+    | '/contributor/leonor-lee'
     | '/contributors/$slug'
+    | '/contributors/leonor-lee'
     | '/recipes/$id'
     | '/contributors/'
   fileRoutesById: FileRoutesById
@@ -129,7 +153,9 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   CategorySlugRoute: typeof CategorySlugRoute
   ContributorSlugRoute: typeof ContributorSlugRoute
+  ContributorLeonorLeeRoute: typeof ContributorLeonorLeeRoute
   ContributorsSlugRoute: typeof ContributorsSlugRoute
+  ContributorsLeonorLeeRoute: typeof ContributorsLeonorLeeRoute
   RecipesIdRoute: typeof RecipesIdRoute
   ContributorsIndexRoute: typeof ContributorsIndexRoute
 }
@@ -171,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContributorSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contributor/leonor-lee': {
+      id: '/contributor/leonor-lee'
+      path: '/contributor/leonor-lee'
+      fullPath: '/contributor/leonor-lee'
+      preLoaderRoute: typeof ContributorLeonorLeeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contributors/': {
       id: '/contributors/'
       path: '/contributors'
@@ -183,6 +216,13 @@ declare module '@tanstack/react-router' {
       path: '/contributors/$slug'
       fullPath: '/contributors/$slug'
       preLoaderRoute: typeof ContributorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contributors/leonor-lee': {
+      id: '/contributors/leonor-lee'
+      path: '/contributors/leonor-lee'
+      fullPath: '/contributors/leonor-lee'
+      preLoaderRoute: typeof ContributorsLeonorLeeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/recipes/$id': {
@@ -201,7 +241,9 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   CategorySlugRoute: CategorySlugRoute,
   ContributorSlugRoute: ContributorSlugRoute,
+  ContributorLeonorLeeRoute: ContributorLeonorLeeRoute,
   ContributorsSlugRoute: ContributorsSlugRoute,
+  ContributorsLeonorLeeRoute: ContributorsLeonorLeeRoute,
   RecipesIdRoute: RecipesIdRoute,
   ContributorsIndexRoute: ContributorsIndexRoute,
 }

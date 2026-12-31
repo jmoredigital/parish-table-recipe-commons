@@ -751,7 +751,7 @@ export const recipes: Recipe<CategoryName>[] = [
   {
     id: "savannah-shrimp-grits",
     title: "Savannah Shrimp & Grits",
-    contributor: "Leonor Lee",
+    contributor: "Leonor Crippen",
     category: "Main Dishes",
     servings: 4,
     ingredients: [
@@ -779,7 +779,7 @@ export const recipes: Recipe<CategoryName>[] = [
       "Add Shrimp, Peas, Cherry Tomatoes, and Capers to Chorizo cream sauce at the very end. Cook until tomatoes are somewhat soft. After plating grits in middle of each plate, surround by shrimp cream sauce, top grits with alfalfa sprouts.",
     ],
     notes: [
-      "As served at The Public Kitchen and Bar in Savannah, Georgia, and adapted by Leonor Ceppen.",
+      "As served at The Public Kitchen and Bar in Savannah, Georgia, and adapted by Leonor Crippen.",
       "Feeds 4 adults + generous portion.",
       "I don't measure anything, so these are estimates.",
       "This is a dish I tried to recreate after eating the best shrimp and grits we both have ever had! Do not leave off the micro green sprouts at the end because they really make the dish special. It doesn't take much.",

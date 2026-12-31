@@ -16,6 +16,9 @@ export function slugify(text: string): string {
 }
 
 export const allRecipes: readonly CookbookRecipe[] = recipes;
+
+// Old contributor addresses stay as static redirects after the name correction.
+export const legacyContributorPaths = ["/contributors/leonor-lee", "/contributor/leonor-lee"] as const;
 export const findRecipe = (id: string) => allRecipes.find((r) => r.id === id);
 export const findCategory = (slug: string): Category | undefined => categories.find((c) => c.slug === slug);
 export const categoryOf = (recipe: CookbookRecipe): Category | undefined =>
@@ -81,6 +84,7 @@ export function allPaths(): string[] {
     ...contributors().map((c) => `/contributors/${c.slug}`),
     // The same pages under the singular address, for links typed or shared that way (canonical: /contributors/).
     ...contributors().map((c) => `/contributor/${c.slug}`),
+    ...legacyContributorPaths,
     ...allRecipes.map((r) => `/recipes/${r.id}`),
   ];
 }
